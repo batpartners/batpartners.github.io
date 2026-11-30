@@ -126,9 +126,15 @@ export const reveals = [
         "type": "Geometry",
         "optional": true,
         "ko": "타겟 평면을 기울일 기준 형상(Brep 또는 Mesh)이다. 연결하면 타겟 평면이 이 형상의 표면 법선 쪽으로 기울어진다.",
-        "en": "Reference geometry (Brep or Mesh) for tilting the target planes. When connected, the target planes tilt toward its surface normal."
+        "en": "Reference geometry (Brep or Mesh) for tilting the target planes. When connected, the target planes tilt toward its surface normal.",
+        "y": [
+          64.9,
+          29.9
+        ],
+        "side": "left"
       }
     ],
+    "inputsImg": "curvetracing_r1_in.png",
     "tabs": [],
     "children": []
   }

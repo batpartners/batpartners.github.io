@@ -116,9 +116,15 @@ export const reveals = [
         "name": "Start Target",
         "type": "RobTarget",
         "ko": "Target Planes 의 Branch 마다 첫 번째 RobTarget 이다.",
-        "en": "The first RobTarget of each Target Planes branch."
+        "en": "The first RobTarget of each Target Planes branch.",
+        "y": [
+          2.8,
+          47.2
+        ],
+        "side": "right"
       }
     ],
+    "outputsImg": "positioner-robtarget-static_r1_out.png",
     "tabs": [],
     "children": []
   },
@@ -134,9 +140,15 @@ export const reveals = [
         "name": "End Target",
         "type": "RobTarget",
         "ko": "Target Planes 의 Branch 마다 마지막 RobTarget 이다.",
-        "en": "The last RobTarget of each Target Planes branch."
+        "en": "The last RobTarget of each Target Planes branch.",
+        "y": [
+          50,
+          47.2
+        ],
+        "side": "right"
       }
     ],
+    "outputsImg": "positioner-robtarget-static_r2_out.png",
     "tabs": [],
     "children": []
   }

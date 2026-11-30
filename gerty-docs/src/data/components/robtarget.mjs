@@ -121,15 +121,26 @@ export const reveals = [
         "name": "Robot Base",
         "type": "Plane",
         "ko": "RobTarget 의 +X축이 향할 기준 평면이다. 이 평면의 원점을 향해 정렬하며, 보통 로봇 베이스 좌표계를 연결한다.",
-        "en": "Reference plane the RobTarget +X axis points toward: targets are aligned toward its origin. Usually the robot base frame."
+        "en": "Reference plane the RobTarget +X axis points toward: targets are aligned toward its origin. Usually the robot base frame.",
+        "y": [
+          65.7,
+          15.7
+        ],
+        "side": "left"
       },
       {
         "name": "Align Weight",
         "type": "Number",
         "ko": "원래 자세와 완전히 정렬한 자세 사이의 보간 비율이다. 0 이면 원래 RobTarget 자세를 유지하고, 1 이면 +X축이 Robot Base 원점을 똑바로 향한다.",
-        "en": "Blend between the original and the fully aligned orientation. 0 keeps the original RobTarget orientation; 1 points the +X axis straight at the Robot Base origin."
+        "en": "Blend between the original and the fully aligned orientation. 0 keeps the original RobTarget orientation; 1 points the +X axis straight at the Robot Base origin.",
+        "y": [
+          81.5,
+          15.7
+        ],
+        "side": "left"
       }
     ],
+    "inputsImg": "robtarget_r1_in.png",
     "tabs": [],
     "children": []
   },
@@ -145,9 +156,15 @@ export const reveals = [
         "name": "Start Target",
         "type": "RobTarget",
         "ko": "Target Planes 의 Branch 마다 첫 번째 RobTarget 이다.",
-        "en": "The first RobTarget of each Target Planes branch."
+        "en": "The first RobTarget of each Target Planes branch.",
+        "y": [
+          4,
+          46
+        ],
+        "side": "right"
       }
     ],
+    "outputsImg": "robtarget_r2_out.png",
     "tabs": [],
     "children": []
   },
@@ -163,9 +180,15 @@ export const reveals = [
         "name": "End Target",
         "type": "RobTarget",
         "ko": "Target Planes 의 Branch 마다 마지막 RobTarget 이다.",
-        "en": "The last RobTarget of each Target Planes branch."
+        "en": "The last RobTarget of each Target Planes branch.",
+        "y": [
+          50,
+          46
+        ],
+        "side": "right"
       }
     ],
+    "outputsImg": "robtarget_r3_out.png",
     "tabs": [],
     "children": []
   }

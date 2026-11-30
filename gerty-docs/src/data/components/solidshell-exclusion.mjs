@@ -352,13 +352,19 @@ export const reveals = [
         "type": "Number",
         "optional": true,
         "ko": "레이어별 위상 시퀀스이다. 연결하지 않으면 <strong>Layer Phase</strong> 로 홀짝 레이어를 번갈아 쓴다. 0 ~ 1 은 그 위상으로 위빙하고, 음수는 지그재그 없이 일반 경로로 만든다. 예를 들어 0,0,0,0,0,1,1,1 은 5:3 체크 무늬가 된다. 이 입력을 쓰면 <strong>Seam Spread</strong> 는 무시된다.",
-        "en": "Per-layer phase sequence. When not connected, odd and even layers alternate by <strong>Layer Phase</strong>. Values 0 to 1 weave at that phase; a negative value makes a plain path without zigzag. For example 0,0,0,0,0,1,1,1 gives a 5:3 checker. While it is used, <strong>Seam Spread</strong> is ignored."
+        "en": "Per-layer phase sequence. When not connected, odd and even layers alternate by <strong>Layer Phase</strong>. Values 0 to 1 weave at that phase; a negative value makes a plain path without zigzag. For example 0,0,0,0,0,1,1,1 gives a 5:3 checker. While it is used, <strong>Seam Spread</strong> is ignored.",
+        "y": [
+          81.5,
+          15.7
+        ],
+        "side": "left"
       }
     ],
     "hidden": [
       "Setback",
       "Outline Shells"
     ],
+    "inputsImg": "solidshell-exclusion_r1_in.png",
     "tabs": [
       {
         "label": "Shell",
@@ -566,16 +572,27 @@ export const reveals = [
             "type": "Point",
             "optional": true,
             "ko": "밴드 폭을 변조하는 스칼라 필드의 샘플 점이다. <strong>Field Values</strong> 와 하나씩 짝을 이루며, 보통 Attractor Field 컴포넌트의 출력을 연결한다. Path Order 가 Mid Weaving Only 이고 <strong>Equalize Spacing</strong> 이 꺼져 있을 때만 쓰인다.",
-            "en": "Sample points of the scalar field that modulates the band width, paired one-to-one with <strong>Field Values</strong>; usually the output of the Attractor Field component. Used only when Path Order is Mid Weaving Only and <strong>Equalize Spacing</strong> is off."
+            "en": "Sample points of the scalar field that modulates the band width, paired one-to-one with <strong>Field Values</strong>; usually the output of the Attractor Field component. Used only when Path Order is Mid Weaving Only and <strong>Equalize Spacing</strong> is off.",
+            "y": [
+              74,
+              12
+            ],
+            "side": "left"
           },
           {
             "name": "Field Values",
             "type": "Number",
             "optional": true,
             "ko": "각 샘플 점의 필드 값 u(0 ~ 1)이다. 0 이면 밴드가 닫히고(Shell Thickness × Depth Min Scale), 1 이면 공칭 폭(Shell Thickness × Depth Max Scale)이다. <strong>Field Points</strong> 와 하나씩 짝을 이룬다.",
-            "en": "Field value u (0 to 1) for each sample point. 0 closes the band (Shell Thickness × Depth Min Scale); 1 gives the nominal width (Shell Thickness × Depth Max Scale). Paired one-to-one with <strong>Field Points</strong>."
+            "en": "Field value u (0 to 1) for each sample point. 0 closes the band (Shell Thickness × Depth Min Scale); 1 gives the nominal width (Shell Thickness × Depth Max Scale). Paired one-to-one with <strong>Field Points</strong>.",
+            "y": [
+              85.9,
+              12
+            ],
+            "side": "left"
           }
         ],
+        "inputsImg": "solidshell-exclusion_r1-2_in.png",
         "tabs": [
           {
             "label": "Relief",
@@ -651,9 +668,15 @@ export const reveals = [
         "type": "Boolean",
         "optional": true,
         "ko": "Clip 으로 만들어진 열린 셸 경로의 진행 방향을 뒤집는 패턴(Boolean 리스트)이다. 레이어 순서(파티션 전체 기준)에 따라 반복하며, true 인 레이어의 열린 경로를 반대 방향으로 적층한다. 닫힌 경로, Subtract, Zigzag 에는 영향이 없다. 예를 들어 false,true 이면 한 층 걸러 시작과 끝이 바뀐다.",
-        "en": "Boolean pattern that reverses the direction of the open shell paths made by Clip. It repeats over the layers (counted across the whole partition); a true layer runs its open paths backwards. No effect on closed paths, Subtract or Zigzag. For example false,true swaps start and end every other layer."
+        "en": "Boolean pattern that reverses the direction of the open shell paths made by Clip. It repeats over the layers (counted across the whole partition); a true layer runs its open paths backwards. No effect on closed paths, Subtract or Zigzag. For example false,true swaps start and end every other layer.",
+        "y": [
+          81.5,
+          15.7
+        ],
+        "side": "left"
       }
     ],
+    "inputsImg": "solidshell-exclusion_r2_in.png",
     "tabs": [
       {
         "label": "Exclusion",

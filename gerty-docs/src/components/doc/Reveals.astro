@@ -10,7 +10,7 @@ import ParamTable from "./ParamTable.astro";
 
 export interface Reveal {
   id: string; control: string; tab: string; value: string; from: string; by: "dropdown" | "switch";
-  inputsAdded?: Row[]; inputsRemoved?: string[]; outputsAdded?: Row[]; outputsRemoved?: string[]; hidden?: string[];
+  inputsAdded?: Row[]; inputsImg?: string; inputsRemoved?: string[]; outputsAdded?: Row[]; outputsImg?: string; outputsRemoved?: string[]; hidden?: string[];
   tabs: Tab[]; children: Reveal[];
 }
 interface Props { nodes?: Reveal[]; lang: Lang; group?: Tab[] }
@@ -44,8 +44,12 @@ const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputs
       {n.hidden?.length && <p class="rv-note"><span>{T.hidden}</span> {n.hidden.join(", ")}</p>}
       {n.inputsRemoved?.length && <p class="rv-note"><span>{T.inDel}</span> {n.inputsRemoved.join(", ")}</p>}
       {n.outputsRemoved?.length && <p class="rv-note"><span>{T.outDel}</span> {n.outputsRemoved.join(", ")}</p>}
-      {n.inputsAdded?.length && <><p class="rv-head">{T.inAdd}</p><ParamTable rows={n.inputsAdded} lang={lang} /></>}
-      {n.outputsAdded?.length && <><p class="rv-head">{T.outAdd}</p><ParamTable rows={n.outputsAdded} lang={lang} /></>}
+      {n.inputsAdded?.length && <><p class="rv-head">{T.inAdd}</p>{n.inputsImg
+        ? <SettingsPanel img={n.inputsImg} alt={T.inAdd} rows={n.inputsAdded} lang={lang} typed />
+        : <ParamTable rows={n.inputsAdded} lang={lang} />}</>}
+      {n.outputsAdded?.length && <><p class="rv-head">{T.outAdd}</p>{n.outputsImg
+        ? <SettingsPanel img={n.outputsImg} alt={T.outAdd} rows={n.outputsAdded} lang={lang} typed />
+        : <ParamTable rows={n.outputsAdded} lang={lang} />}</>}
       {n.tabs.length > 0 && (
         <Tabs>
           {n.tabs.map((t) => (

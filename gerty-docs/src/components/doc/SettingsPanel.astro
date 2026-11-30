@@ -2,10 +2,11 @@
 // One settings tab: a small screenshot beside its table. Each row gets a number that also sits on the screenshot
 // next to that control; hovering a row or a number highlights both (CSS :has()). Rows without `y` get no marker.
 import type { Lang, Row } from "../../data/components/types";
-interface Props { img: string; alt: string; rows: Row[]; lang: Lang }
-const { img, alt, rows, lang } = Astro.props;
+// typed: adds the Type column (inputs/outputs a setting adds, shown with a shot of the parameter area - Reveals.astro)
+interface Props { img: string; alt: string; rows: Row[]; lang: Lang; typed?: boolean }
+const { img, alt, rows, lang, typed } = Astro.props;
 // The settings table has no type column (user, 2026-11-17); rows keep `type` in the data for reference.
-const T = { ko: { name: "이름", desc: "설명", opt: "옵션" }, en: { name: "Name", desc: "Description", opt: "Optional" } }[lang];
+const T = { ko: { name: "이름", type: "타입", desc: "설명", opt: "옵션" }, en: { name: "Name", type: "Type", desc: "Description", opt: "Optional" } }[lang];
 const marked = rows.some((r) => r.y);
 const css = rows.map((_, i) => {
   const k = i + 1;
@@ -20,19 +21,20 @@ const css = rows.map((_, i) => {
     <img src={`/assets/images/${img}`} alt={alt} loading="lazy" />
     {rows.map((r, i) => r.y && (
       <>
-        <span class="spot" data-k={i + 1} style={`top:${r.y[0]}%;height:${r.y[1]}%`}></span>
-        <span class="mark" data-k={i + 1} style={`top:${r.y[0] + r.y[1] / 2}%`} role="button" tabindex="0" aria-label={`${i + 1}. ${r.name}`}>{i + 1}</span>
+        <span class:list={["spot", r.side]} data-k={i + 1} style={`top:${r.y[0]}%;height:${r.y[1]}%`}></span>
+        <span class:list={["mark", r.side]} data-k={i + 1} style={`top:${r.y[0] + r.y[1] / 2}%`} role="button" tabindex="0" aria-label={`${i + 1}. ${r.name}`}>{i + 1}</span>
       </>
     ))}
   </figure>
   </div>
   <div class="sp-table">
     <table>
-      <thead><tr><th>{T.name}</th><th>{T.desc}</th></tr></thead>
+      <thead><tr><th>{T.name}</th>{typed && <th>{T.type}</th>}<th>{T.desc}</th></tr></thead>
       <tbody>
         {rows.map((r, i) => (
           <tr data-k={i + 1}>
             <td>{marked && <span class="num">{i + 1}</span>}<strong>{r.name}</strong></td>
+            {typed && <td><code>{r.type}</code></td>}
             <td>{r.optional && <span class="opt-pill">{T.opt}</span>}<Fragment set:html={r[lang]} /></td>
           </tr>
         ))}
@@ -103,6 +105,10 @@ const css = rows.map((_, i) => {
   .spot { position: absolute; left: 1.5%; right: 1.5%; border-radius: 4px; background: color-mix(in srgb, var(--sl-color-accent) 22%, transparent); outline: 2px solid var(--sl-color-accent); opacity: 0; transition: opacity 0.15s; cursor: pointer; }
   .mark, .num { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; font-size: 0.72rem; font-weight: 700; background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); border: 1px solid var(--sl-color-accent); }
   .mark { position: absolute; left: -0.55rem; transform: translateY(-50%); cursor: pointer; transition: transform 0.15s, background 0.15s; }
+  /* parameter-area shots (Reveals): inputs on the left half, outputs on the right half with the number at the right edge */
+  .spot.left { right: 50%; }
+  .spot.right { left: 50%; }
+  .mark.right { left: auto; right: -0.55rem; }
   .mark:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
   .sp-table tr.sp-flash { animation: sp-flash 1.6s ease-out; }
   @keyframes sp-flash { 0%, 35% { background: var(--sl-color-accent-low); } 100% { background: transparent; } }

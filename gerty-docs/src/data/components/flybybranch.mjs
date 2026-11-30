@@ -230,16 +230,27 @@ export const reveals = [
         "type": "Vector",
         "optional": true,
         "ko": "각 경로 Branch 의 진입 방향 벡터이다. Target Planes 의 Branch 와 하나씩 짝지으며, 벡터를 하나만 연결하면 모든 Branch 에 같이 적용한다. 단위 벡터로 바꿔 사용한다.",
-        "en": "Approach direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use."
+        "en": "Approach direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use.",
+        "y": [
+          35.1,
+          29.9
+        ],
+        "side": "left"
       },
       {
         "name": "Departure Dir",
         "type": "Vector",
         "optional": true,
         "ko": "각 경로 Branch 의 진출 방향 벡터이다. Target Planes 의 Branch 와 하나씩 짝지으며, 벡터를 하나만 연결하면 모든 Branch 에 같이 적용한다. 단위 벡터로 바꿔 사용한다.",
-        "en": "Departure direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use."
+        "en": "Departure direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use.",
+        "y": [
+          64.9,
+          29.9
+        ],
+        "side": "left"
       }
     ],
+    "inputsImg": "flybybranch_r1_in.png",
     "tabs": [],
     "children": []
   },
@@ -256,16 +267,27 @@ export const reveals = [
         "type": "Vector",
         "optional": true,
         "ko": "각 경로 Branch 의 진입 방향 벡터이다. Target Planes 의 Branch 와 하나씩 짝지으며, 벡터를 하나만 연결하면 모든 Branch 에 같이 적용한다. 단위 벡터로 바꿔 사용한다.",
-        "en": "Approach direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use."
+        "en": "Approach direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use.",
+        "y": [
+          35.1,
+          29.9
+        ],
+        "side": "left"
       },
       {
         "name": "Departure Dir",
         "type": "Vector",
         "optional": true,
         "ko": "각 경로 Branch 의 진출 방향 벡터이다. Target Planes 의 Branch 와 하나씩 짝지으며, 벡터를 하나만 연결하면 모든 Branch 에 같이 적용한다. 단위 벡터로 바꿔 사용한다.",
-        "en": "Departure direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use."
+        "en": "Departure direction vector for each toolpath branch, matched one-to-one with the Target Planes branches; a single vector applies to all branches. It is unitized before use.",
+        "y": [
+          64.9,
+          29.9
+        ],
+        "side": "left"
       }
     ],
+    "inputsImg": "flybybranch_r2_in.png",
     "tabs": [],
     "children": []
   }

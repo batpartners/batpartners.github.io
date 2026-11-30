@@ -135,9 +135,15 @@ export const reveals = [
         "name": "SocketBundle",
         "type": "SocketBundle",
         "ko": "소켓 통신용 데이터 번들이다. 소켓 클라이언트와 인스트럭션 패킷 리스트를 담아 <a href=\"/controller-utils/socketsender/\">Socket Sender</a> 로 넘긴다.",
-        "en": "Data bundle for socket communication: the socket client and the list of instruction packets, passed on to <a href=\"/en/controller-utils/socketsender/\">Socket Sender</a>."
+        "en": "Data bundle for socket communication: the socket client and the list of instruction packets, passed on to <a href=\"/en/controller-utils/socketsender/\">Socket Sender</a>.",
+        "y": [
+          7.4,
+          85.1
+        ],
+        "side": "right"
       }
     ],
+    "outputsImg": "code-solver-option_r1_out.png",
     "tabs": [
       {
         "label": "Socket Settings",

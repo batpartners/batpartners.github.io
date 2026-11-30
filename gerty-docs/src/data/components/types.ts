@@ -9,6 +9,8 @@ export interface Row {
   optional?: boolean;
   /** Where the control sits on its tab screenshot, in % of the image height: [top, height]. */
   y?: [number, number];
+  /** Parameter-area shots: an input's grip is on the left, an output's on the right (marker and highlight follow). */
+  side?: "left" | "right";
   ko: string;
   en: string;
 }
