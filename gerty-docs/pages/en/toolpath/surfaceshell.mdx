@@ -6,6 +6,7 @@ description: "This is a component that generates shell deposition toolpaths from
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
@@ -13,7 +14,7 @@ import * as d from "../../../../data/components/surfaceshell.mjs";
 
 This is a component that generates shell deposition toolpaths from a surface geometry (Brep or Mesh). You can set the layer height and bead width, the shell method (Contour or Zigzag weaving), target plane tilting, the per-layer direction, and the seam (start point) and wiping. For a large geometry, the work data can be exported in parts. Enabling `Use AntiOverhang` from the icon's right-click menu adds inputs for overhang reinforcement.
 
-<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Extra Option → AntiOverhang", href: "/en/toolpath/surfaceshell-option/" }]} />
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Use AntiOverhang → AntiOverhang", href: "/en/toolpath/surfaceshell-option/" }]} />
 
 ## Component
 
@@ -25,7 +26,7 @@ This is a component that generates shell deposition toolpaths from a surface geo
 
 ## Settings (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -33,7 +34,8 @@ This is a component that generates shell deposition toolpaths from a surface geo
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="en" />
+</>))}
 
 ## Outputs
 
@@ -68,5 +70,5 @@ This is a component that generates shell deposition toolpaths from a surface geo
   { title: "Solid Shell", description: "Shell paths of a closed solid", href: "/en/toolpath/solidshell/" },
   { title: "Deposition Builder", description: "Splits deposition paths into extrusion start, move, end and wipe", href: "/en/toolpath/depositionbuilder/" },
   { title: "WAAM Builder", description: "Splits WAAM paths by layer kind", href: "/en/toolpath/waambuilder/" },
-  { title: "Surface Shell (Extra Option)", description: "Use AntiOverhang: adds Overhang Density / Max Angle inputs", href: "/en/toolpath/surfaceshell-option/" },
+  { title: "Surface Shell (AntiOverhang)", description: "Use AntiOverhang: adds Overhang Density / Max Angle inputs", href: "/en/toolpath/surfaceshell-option/" },
 ]} />

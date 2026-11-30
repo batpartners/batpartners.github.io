@@ -6,6 +6,7 @@ description: "A component that generates a RAPID program from the defined robot 
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
@@ -30,7 +31,7 @@ This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong>
 
 ## Settings (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -38,7 +39,8 @@ This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong>
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="en" />
+</>))}
 
 ## Outputs
 

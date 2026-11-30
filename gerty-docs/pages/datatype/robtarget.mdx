@@ -6,6 +6,7 @@ description: "외부축 없이 로봇 단독 모션을 위한 목표 위치, 툴
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
@@ -25,7 +26,7 @@ RobTarget은 로봇이 이동할 목표 위치, 툴의 방향, 그리고 축의 
 
 ## 설정 (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -33,7 +34,8 @@ RobTarget은 로봇이 이동할 목표 위치, 툴의 방향, 그리고 축의 
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="ko" />
+</>))}
 
 ## 출력
 

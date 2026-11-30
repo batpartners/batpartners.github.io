@@ -51,3 +51,68 @@ export const outputs = [
     "en": "The generated <code>SetDO</code> / <code>SetGO</code> / <code>SetAO</code> instruction. Connect it to the <strong>Instructions</strong> input of <a href=\"/en/core/gerty-core/\">GERTY Core</a>."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Signal Type",
+    "tab": "SetOutput",
+    "value": "Group Output",
+    "from": "Digital Output",
+    "by": "dropdown",
+    "hidden": [
+      "Value"
+    ],
+    "tabs": [
+      {
+        "label": "SetOutput",
+        "img": "setoutput_r1_1.png",
+        "rows": [
+          {
+            "name": "Value",
+            "type": "Toggle",
+            "ko": "신호에 쓸 값. <strong>Signal Type</strong> 에 따라 표시되는 칸이 바뀐다. <code>Digital Output</code> 이면 <strong>DO Value</strong> 토글(기본값 <code>FALSE</code>), <code>Group Output</code> 이면 <strong>GO Value</strong>, <code>Analog Output</code> 이면 <strong>AO Value</strong> 가 나타난다.",
+            "en": "Value written to the signal. The control shown depends on <strong>Signal Type</strong>: the <strong>DO Value</strong> toggle for <code>Digital Output</code> (default <code>FALSE</code>), <strong>GO Value</strong> for <code>Group Output</code>, and <strong>AO Value</strong> for <code>Analog Output</code>.",
+            "y": [
+              66.2,
+              22.6
+            ]
+          }
+        ]
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "2",
+    "control": "Signal Type",
+    "tab": "SetOutput",
+    "value": "Analog Output",
+    "from": "Digital Output",
+    "by": "dropdown",
+    "hidden": [
+      "Value"
+    ],
+    "tabs": [
+      {
+        "label": "SetOutput",
+        "img": "setoutput_r2_2.png",
+        "rows": [
+          {
+            "name": "Value",
+            "type": "Toggle",
+            "ko": "신호에 쓸 값. <strong>Signal Type</strong> 에 따라 표시되는 칸이 바뀐다. <code>Digital Output</code> 이면 <strong>DO Value</strong> 토글(기본값 <code>FALSE</code>), <code>Group Output</code> 이면 <strong>GO Value</strong>, <code>Analog Output</code> 이면 <strong>AO Value</strong> 가 나타난다.",
+            "en": "Value written to the signal. The control shown depends on <strong>Signal Type</strong>: the <strong>DO Value</strong> toggle for <code>Digital Output</code> (default <code>FALSE</code>), <strong>GO Value</strong> for <code>Group Output</code>, and <strong>AO Value</strong> for <code>Analog Output</code>.",
+            "y": [
+              66.2,
+              22.6
+            ]
+          }
+        ]
+      }
+    ],
+    "children": []
+  }
+];

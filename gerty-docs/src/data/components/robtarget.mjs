@@ -105,3 +105,68 @@ export const outputs = [
     "en": "Outputs the converted ABB RAPID <code>RobTarget</code> data. External axis values are set to 9E9 (unused)."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Align X",
+    "tab": "Orientation",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "inputsAdded": [
+      {
+        "name": "Robot Base",
+        "type": "Plane",
+        "ko": "RobTarget 의 +X축이 향할 기준 평면이다. 이 평면의 원점을 향해 정렬하며, 보통 로봇 베이스 좌표계를 연결한다.",
+        "en": "Reference plane the RobTarget +X axis points toward: targets are aligned toward its origin. Usually the robot base frame."
+      },
+      {
+        "name": "Align Weight",
+        "type": "Number",
+        "ko": "원래 자세와 완전히 정렬한 자세 사이의 보간 비율이다. 0 이면 원래 RobTarget 자세를 유지하고, 1 이면 +X축이 Robot Base 원점을 똑바로 향한다.",
+        "en": "Blend between the original and the fully aligned orientation. 0 keeps the original RobTarget orientation; 1 points the +X axis straight at the Robot Base origin."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "2",
+    "control": "Split Start",
+    "tab": "Output",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "outputsAdded": [
+      {
+        "name": "Start Target",
+        "type": "RobTarget",
+        "ko": "Target Planes 의 Branch 마다 첫 번째 RobTarget 이다.",
+        "en": "The first RobTarget of each Target Planes branch."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "3",
+    "control": "Split End",
+    "tab": "Output",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "outputsAdded": [
+      {
+        "name": "End Target",
+        "type": "RobTarget",
+        "ko": "Target Planes 의 Branch 마다 마지막 RobTarget 이다.",
+        "en": "The last RobTarget of each Target Planes branch."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  }
+];

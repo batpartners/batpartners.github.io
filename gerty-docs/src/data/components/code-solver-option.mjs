@@ -42,36 +42,8 @@ export const groups = [
   ],
   [
     {
-      "label": "Socket Settings",
-      "img": "code-solver-option_tab2.png",
-      "rows": [
-        {
-          "name": "IP Address",
-          "type": "String",
-          "ko": "Program Settings 탭의 <strong>Enable Socket</strong> 을 켜면 나타난다. 소켓 통신할 로봇 컨트롤러의 IP 주소. 실제 로봇은 192.168.125.1, RobotStudio 는 127.0.0.1 을 쓴다. 기본값은 192.168.125.1.",
-          "en": "Shown when <strong>Enable Socket</strong> (Program Settings tab) is on. IP address of the robot controller for socket communication. Use 192.168.125.1 for a real robot and 127.0.0.1 for RobotStudio. Default: 192.168.125.1.",
-          "y": [
-            39,
-            22.1
-          ]
-        },
-        {
-          "name": "Port",
-          "type": "String",
-          "ko": "Program Settings 탭의 <strong>Enable Socket</strong> 을 켜면 나타난다. 소켓 통신에 쓸 TCP 포트 번호. 기본값은 5000.",
-          "en": "Shown when <strong>Enable Socket</strong> (Program Settings tab) is on. TCP port number for socket communication. Default: 5000.",
-          "y": [
-            66.9,
-            22.1
-          ]
-        }
-      ]
-    }
-  ],
-  [
-    {
       "label": "Export",
-      "img": "code-solver-option_tab3.png",
+      "img": "code-solver-option_tab2.png",
       "rows": [
         {
           "name": "Auto Load",
@@ -147,3 +119,53 @@ export const inputs = [
 export const main = "code-solver-option_main.png";
 
 export const outputs = [];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Enable Socket",
+    "tab": "Program Settings",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "outputsAdded": [
+      {
+        "name": "SocketBundle",
+        "type": "SocketBundle",
+        "ko": "소켓 통신용 데이터 번들이다. 소켓 클라이언트와 인스트럭션 패킷 리스트를 담아 <a href=\"/controller-utils/socketsender/\">Socket Sender</a> 로 넘긴다.",
+        "en": "Data bundle for socket communication: the socket client and the list of instruction packets, passed on to <a href=\"/en/controller-utils/socketsender/\">Socket Sender</a>."
+      }
+    ],
+    "tabs": [
+      {
+        "label": "Socket Settings",
+        "img": "code-solver-option_r1_1.png",
+        "rows": [
+          {
+            "name": "IP Address",
+            "type": "String",
+            "ko": "Program Settings 탭의 <strong>Enable Socket</strong> 을 켜면 나타난다. 소켓 통신할 로봇 컨트롤러의 IP 주소. 실제 로봇은 192.168.125.1, RobotStudio 는 127.0.0.1 을 쓴다. 기본값은 192.168.125.1.",
+            "en": "Shown when <strong>Enable Socket</strong> (Program Settings tab) is on. IP address of the robot controller for socket communication. Use 192.168.125.1 for a real robot and 127.0.0.1 for RobotStudio. Default: 192.168.125.1.",
+            "y": [
+              39,
+              22.1
+            ]
+          },
+          {
+            "name": "Port",
+            "type": "String",
+            "ko": "Program Settings 탭의 <strong>Enable Socket</strong> 을 켜면 나타난다. 소켓 통신에 쓸 TCP 포트 번호. 기본값은 5000.",
+            "en": "Shown when <strong>Enable Socket</strong> (Program Settings tab) is on. TCP port number for socket communication. Default: 5000.",
+            "y": [
+              66.9,
+              22.1
+            ]
+          }
+        ]
+      }
+    ],
+    "children": []
+  }
+];

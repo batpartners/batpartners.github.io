@@ -1,4 +1,4 @@
-// Data for the ABB Positioner (Extra Option) page. Source of the page's tables (both languages); edit here, not in the page.
+// Data for the ABB Positioner (Define) page. Source of the page's tables (both languages); edit here, not in the page.
 // Rows are required unless `optional: true` (then put the default in the description); `y` = [top%, height%] of the
 // control on its tab screenshot (numbered markers). Drafted from the posts by scripts/extract-component.mjs.
 export const groups = [
@@ -149,5 +149,24 @@ export const outputs = [
     "type": "Positioner",
     "ko": "로봇과 연동할 외부축 포지셔너. <a href=\"/robot-tool/abbrobot/\">ABB Robots</a> 와 <a href=\"/datatype/positioner-robtarget-dynamic/\">Positioner RobTarget</a> 의 Positioner 입력에 연결한다.",
     "en": "External-axis positioner used with the robot. Connect it to the Positioner input of <a href=\"/en/robot-tool/abbrobot/\">ABB Robots</a> and <a href=\"/en/datatype/positioner-robtarget-dynamic/\">Positioner RobTarget</a>."
+  }
+];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Axis Type",
+    "tab": "ABB Positioner",
+    "value": "Single Axis (Plate)",
+    "from": "Multi-Axis (Plate + Arm)",
+    "by": "dropdown",
+    "hidden": [
+      "Enable Arm",
+      "Arm Joint Index"
+    ],
+    "tabs": [],
+    "children": []
   }
 ];

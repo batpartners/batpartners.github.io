@@ -73,3 +73,92 @@ export const outputs = [
     "en": "The generated move-and-output instructions. Connect it to the <strong>Instructions</strong> input of <a href=\"/en/core/gerty-core/\">GERTY Core</a>."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "MoveOutput",
+    "tab": "ABB MoveOutput",
+    "value": "MoveJGO",
+    "from": "",
+    "by": "dropdown",
+    "inputsAdded": [
+      {
+        "name": "GO Value",
+        "type": "Integer",
+        "ko": "그룹 출력(GO) 신호에 쓸 값(양의 정수)이다. 쓸 수 있는 값의 범위는 그룹 안의 신호 수에 따라 다르다.",
+        "en": "Value for the group output (GO) signal, a positive integer. The allowed range depends on the number of signals in the group."
+      }
+    ],
+    "inputsRemoved": [
+      "DO Value"
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "2",
+    "control": "MoveOutput",
+    "tab": "ABB MoveOutput",
+    "value": "MoveLGO",
+    "from": "",
+    "by": "dropdown",
+    "inputsAdded": [
+      {
+        "name": "GO Value",
+        "type": "Integer",
+        "ko": "그룹 출력(GO) 신호에 쓸 값(양의 정수)이다. 쓸 수 있는 값의 범위는 그룹 안의 신호 수에 따라 다르다.",
+        "en": "Value for the group output (GO) signal, a positive integer. The allowed range depends on the number of signals in the group."
+      }
+    ],
+    "inputsRemoved": [
+      "DO Value"
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "3",
+    "control": "MoveOutput",
+    "tab": "ABB MoveOutput",
+    "value": "MoveJAO",
+    "from": "",
+    "by": "dropdown",
+    "inputsAdded": [
+      {
+        "name": "AO Value",
+        "type": "Number",
+        "ko": "아날로그 출력(AO) 신호에 쓸 값이다.",
+        "en": "Value for the analog output (AO) signal."
+      }
+    ],
+    "inputsRemoved": [
+      "DO Value"
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "4",
+    "control": "MoveOutput",
+    "tab": "ABB MoveOutput",
+    "value": "MoveLAO",
+    "from": "",
+    "by": "dropdown",
+    "inputsAdded": [
+      {
+        "name": "AO Value",
+        "type": "Number",
+        "ko": "아날로그 출력(AO) 신호에 쓸 값이다.",
+        "en": "Value for the analog output (AO) signal."
+      }
+    ],
+    "inputsRemoved": [
+      "DO Value"
+    ],
+    "tabs": [],
+    "children": []
+  }
+];

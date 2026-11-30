@@ -6,6 +6,7 @@ description: "닫힌 솔리드 형상에서 외곽(Shell) 적층 툴패스를 �
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
@@ -30,7 +31,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 
 ## 설정 (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -38,7 +39,8 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="ko" />
+</>))}
 
 ## 출력
 
@@ -84,5 +86,5 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
   { title: "WAAM Builder", description: "WAAM 적층 경로를 레이어 종류별로 분리", href: "/toolpath/waambuilder/" },
   { title: "Solid Shell", description: "닫힌 솔리드 형상의 외곽 적층 경로 (기본)", href: "/toolpath/solidshell/" },
   { title: "Solid Fill (Use Exclusion)", description: "제외면 옆 채움을 기울이는 Solid Fill", href: "/toolpath/solidfill-exclusion/" },
-  { title: "Solid Shell (Extra Option)", description: "Use AntiOverhang: Overhang Density / Max Angle 입력 추가", href: "/toolpath/solidshell-option/" },
+  { title: "Solid Shell (AntiOverhang)", description: "Use AntiOverhang: Overhang Density / Max Angle 입력 추가", href: "/toolpath/solidshell-option/" },
 ]} />

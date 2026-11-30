@@ -105,3 +105,68 @@ export const outputs = [
     "en": "Outputs the generated code."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Signal Type",
+    "tab": "IO Event",
+    "value": "Group Output",
+    "from": "Digital Output",
+    "by": "dropdown",
+    "hidden": [
+      "Value"
+    ],
+    "tabs": [
+      {
+        "label": "IO Event",
+        "img": "iodevent_r1_1.png",
+        "rows": [
+          {
+            "name": "Value",
+            "type": "Toggle",
+            "ko": "트리거 위치에서 출력 신호에 쓸 값을 설정한다. Digital Output 일 때는 DO Value 토글(TRUE / FALSE)이며, 기본값은 FALSE. <strong>Signal Type</strong> 이 Group Output 이면 GO Value, Analog Output 이면 AO Value 입력으로 바뀐다.",
+            "en": "Sets the value written to the output signal at the trigger position. For Digital Output it is the DO Value toggle (TRUE / FALSE); default: FALSE. When <strong>Signal Type</strong> is Group Output it becomes GO Value, and for Analog Output it becomes AO Value.",
+            "y": [
+              66.2,
+              22.6
+            ]
+          }
+        ]
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "2",
+    "control": "Signal Type",
+    "tab": "IO Event",
+    "value": "Analog Output",
+    "from": "Digital Output",
+    "by": "dropdown",
+    "hidden": [
+      "Value"
+    ],
+    "tabs": [
+      {
+        "label": "IO Event",
+        "img": "iodevent_r2_2.png",
+        "rows": [
+          {
+            "name": "Value",
+            "type": "Toggle",
+            "ko": "트리거 위치에서 출력 신호에 쓸 값을 설정한다. Digital Output 일 때는 DO Value 토글(TRUE / FALSE)이며, 기본값은 FALSE. <strong>Signal Type</strong> 이 Group Output 이면 GO Value, Analog Output 이면 AO Value 입력으로 바뀐다.",
+            "en": "Sets the value written to the output signal at the trigger position. For Digital Output it is the DO Value toggle (TRUE / FALSE); default: FALSE. When <strong>Signal Type</strong> is Group Output it becomes GO Value, and for Analog Output it becomes AO Value.",
+            "y": [
+              66.2,
+              22.6
+            ]
+          }
+        ]
+      }
+    ],
+    "children": []
+  }
+];

@@ -6,6 +6,7 @@ description: "디지털(DO), 그룹(GO), 아날로그(AO) 출력 신호를 동�
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
@@ -25,7 +26,7 @@ import * as d from "../../../data/components/moveoutput.mjs";
 
 ## 설정 (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -33,7 +34,8 @@ import * as d from "../../../data/components/moveoutput.mjs";
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="ko" />
+</>))}
 
 ## 출력
 

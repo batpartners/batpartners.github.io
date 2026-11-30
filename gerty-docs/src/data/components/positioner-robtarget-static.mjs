@@ -100,3 +100,44 @@ export const outputs = [
     "en": "Outputs the converted ABB RAPID <code>RobTarget</code> data, including the positioner joint angles."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Split Start",
+    "tab": "Output",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "outputsAdded": [
+      {
+        "name": "Start Target",
+        "type": "RobTarget",
+        "ko": "Target Planes 의 Branch 마다 첫 번째 RobTarget 이다.",
+        "en": "The first RobTarget of each Target Planes branch."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  },
+  {
+    "id": "2",
+    "control": "Split End",
+    "tab": "Output",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "outputsAdded": [
+      {
+        "name": "End Target",
+        "type": "RobTarget",
+        "ko": "Target Planes 의 Branch 마다 마지막 RobTarget 이다.",
+        "en": "The last RobTarget of each Target Planes branch."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  }
+];

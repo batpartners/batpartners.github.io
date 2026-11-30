@@ -109,3 +109,27 @@ export const outputs = [
     "en": "Target planes of the generated tracing toolpath."
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Tilt Target",
+    "tab": "Tilting",
+    "value": "On",
+    "from": "Off",
+    "by": "switch",
+    "inputsAdded": [
+      {
+        "name": "Geometry",
+        "type": "Geometry",
+        "optional": true,
+        "ko": "타겟 평면을 기울일 기준 형상(Brep 또는 Mesh)이다. 연결하면 타겟 평면이 이 형상의 표면 법선 쪽으로 기울어진다.",
+        "en": "Reference geometry (Brep or Mesh) for tilting the target planes. When connected, the target planes tilt toward its surface normal."
+      }
+    ],
+    "tabs": [],
+    "children": []
+  }
+];

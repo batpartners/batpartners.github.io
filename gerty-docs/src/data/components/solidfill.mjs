@@ -208,3 +208,106 @@ export const outputs = [
     "en": "Polylines representing the deposition toolpaths generated"
   }
 ];
+
+// Settings that bring up more controls, inputs or outputs (layout B: one collapsed line each, nested as a tree).
+// Built by _source/qa/gerty-2026-crops/rebuild_reveals.mjs; text for new rows in reveal-text.mjs.
+export const reveals = [
+  {
+    "id": "1",
+    "control": "Pattern",
+    "tab": "Pattern",
+    "value": "Concentric",
+    "from": "Linear",
+    "by": "dropdown",
+    "inputsRemoved": [
+      "Pattern Angles",
+      "Phase Pattern"
+    ],
+    "hidden": [
+      "Type",
+      "Phase Shift",
+      "Rotation(°)",
+      "Alt Connect",
+      "Raster"
+    ],
+    "tabs": [
+      {
+        "label": "Pattern",
+        "img": "solidfill_r1_1.png",
+        "rows": [
+          {
+            "name": "Path Order",
+            "type": "Dropdown",
+            "ko": "Concentric 패턴에서 한 레이어 안의 동심 링을 적층하는 순서이다.<br> • Outer-Inner: 바깥 링부터 안쪽으로.<br> • Inner-Outer: 안쪽 링부터 바깥으로.<br> • Alternating: 레이어마다 두 순서를 번갈아 쓴다(짝수 층 Outer-Inner, 홀수 층 Inner-Outer). 열 집중을 분산할 때 쓴다.<br>기본값은 Outer-Inner.",
+            "en": "Order of the concentric rings within a layer.<br> • Outer-Inner: from the outermost ring inward.<br> • Inner-Outer: from the innermost ring outward.<br> • Alternating: swaps the two every layer (even layers Outer-Inner, odd layers Inner-Outer) to spread heat.<br>Default: Outer-Inner.",
+            "y": [
+              66.4,
+              22.9
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Seam",
+        "img": "solidfill_r1_2.png",
+        "rows": [
+          {
+            "name": "Seam",
+            "type": "Dropdown",
+            "ko": "Concentric 링의 시작점(Seam) 배치 방식이다.<br> • Aligned: 링의 Seam 을 한 줄로 맞춘 뒤(가장 바깥 링은 층 평면 원점에 가장 가까운 꼭짓점, 안쪽 링은 바로 바깥 링의 Seam 에 가장 가까운 점) <strong>Seam Spread</strong> · <strong>Ring Spread</strong> · <strong>Seam Offset</strong> 만큼 둘레를 따라 민다. 규칙적인 분산(WAAM)에 쓴다.<br> • Nearest: 첫 링만 Aligned 규칙을 따르고, 이후 링은 직전 경로가 끝난 점(와이프 포함)에 가장 가까운 점에서 시작한다. 링 사이 이동이 가장 짧다(폴리머).<br>기본값은 Aligned.",
+            "en": "Seam (start point) placement of the concentric rings.<br> • Aligned: lines the ring seams up (outermost ring at the vertex nearest the layer plane origin, inner rings at the point nearest the seam of the ring just outside), then shifts them along the perimeter by <strong>Seam Spread</strong>, <strong>Ring Spread</strong> and <strong>Seam Offset</strong>. For a regular spread (WAAM).<br> • Nearest: only the first ring follows the Aligned rule; each later ring starts at the point nearest where the previous path ended (wipe included). Shortest travel between rings (polymer).<br>Default: Aligned.",
+            "y": [
+              36.5,
+              12
+            ]
+          },
+          {
+            "name": "Seam Spread",
+            "type": "Integer",
+            "ko": "레이어마다 Seam 을 둘레의 1/N 씩 밀어 N 레이어 주기로 분산한다(Solid Shell 의 Seam Spread 와 같은 규칙). 예를 들어 N = 4 이면 0, 1/4, 1/2, 3/4, 0 … 이고, N = 2 이면 레이어마다 정반대편이다. 1 이면 끈다. 기본값은 1 (범위 1 ~ 10).",
+            "en": "Shifts the seam by 1/N of the perimeter every layer, repeating every N layers (the same rule as Solid Shell's Seam Spread). N = 4 gives 0, 1/4, 1/2, 3/4, 0 …; N = 2 puts it on the opposite side every layer. 1 turns it off. Default: 1 (range 1 to 10).",
+            "y": [
+              51.8,
+              12
+            ]
+          },
+          {
+            "name": "Ring Spread",
+            "type": "Integer",
+            "ko": "Aligned 일 때, 한 레이어 안에서 바깥부터 k 번째 링의 Seam 을 둘레의 (k mod M)/M 만큼 민다. 예를 들어 M = 6 이면 링마다 1/6 씩 여섯 방향으로 돌고 일곱 번째 링에서 처음 방향으로 돌아온다. <strong>Path Order</strong> 와는 무관하다. 1 이면 끈다. 기본값은 1 (범위 1 ~ 12).",
+            "en": "With Aligned: within a layer, shifts the seam of the k-th ring from the outside by (k mod M)/M of its perimeter. M = 6 gives six directions 1/6 apart, back to the first at the seventh ring. Independent of <strong>Path Order</strong>. 1 turns it off. Default: 1 (range 1 to 12).",
+            "y": [
+              67.1,
+              12
+            ]
+          },
+          {
+            "name": "Seam Offset",
+            "type": "Number",
+            "ko": "모든 레이어와 링의 Seam 을 둘레의 이 비율만큼 한꺼번에 옮긴다(0 ~ 1). Spread 로 정한 상대 배치는 그대로 유지된다. 기본값은 0.",
+            "en": "Moves every layer's and ring's seam by this fraction of the perimeter (0 to 1), keeping the relative placement set by the Spreads. Default: 0.",
+            "y": [
+              82.3,
+              12
+            ]
+          }
+        ]
+      }
+    ],
+    "children": [
+      {
+        "id": "1-1",
+        "control": "Seam",
+        "tab": "Seam",
+        "value": "Nearest",
+        "from": "Aligned",
+        "by": "dropdown",
+        "hidden": [
+          "Ring Spread"
+        ],
+        "tabs": [],
+        "children": []
+      }
+    ]
+  }
+];

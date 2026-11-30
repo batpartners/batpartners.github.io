@@ -6,6 +6,7 @@ description: "닫힌 솔리드 형상에서 외곽(Shell) 적층 툴패스를 �
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
@@ -22,7 +23,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 
 ## 컴포넌트
 
-<ComponentShot src="/assets/images/solidshell-option_main.png" alt="Solid Shell (Extra Option)" />
+<ComponentShot src="/assets/images/solidshell-option_main.png" alt="Solid Shell (AntiOverhang)" />
 
 ## 입력
 
@@ -30,7 +31,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 
 ## 설정 (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -38,7 +39,8 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="ko" />
+</>))}
 
 ## 출력
 

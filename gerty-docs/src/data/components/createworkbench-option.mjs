@@ -1,4 +1,4 @@
-// Data for the CreateWorkBench (Extra Option) page. Source of the page's tables (both languages); edit here, not in the page.
+// Data for the CreateWorkBench (Import) page. Source of the page's tables (both languages); edit here, not in the page.
 // Rows are required unless `optional: true` (then put the default in the description); `y` = [top%, height%] of the
 // control on its tab screenshot (numbered markers). Drafted from the posts by scripts/extract-component.mjs.
 export const groups = [

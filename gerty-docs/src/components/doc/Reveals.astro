@@ -1,0 +1,87 @@
+---
+// Settings that bring up more controls, inputs or outputs (layout B, user 2026-11-30): one collapsed line per
+// "control = value", placed under the tab group that holds the control. Opened, it shows what is added (inputs,
+// outputs, tab panels with markers on the new controls only) and what is hidden, then the next level inside it,
+// nested on a tree line. Data: `reveals` in src/data/components/<page>.mjs (rebuild_reveals.mjs).
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import type { Lang, Row, Tab } from "../../data/components/types";
+import SettingsPanel from "./SettingsPanel.astro";
+import ParamTable from "./ParamTable.astro";
+
+export interface Reveal {
+  id: string; control: string; tab: string; value: string; from: string; by: "dropdown" | "switch";
+  inputsAdded?: Row[]; inputsRemoved?: string[]; outputsAdded?: Row[]; outputsRemoved?: string[]; hidden?: string[];
+  tabs: Tab[]; children: Reveal[];
+}
+interface Props { nodes?: Reveal[]; lang: Lang; group?: Tab[] }
+const { nodes = [], lang, group } = Astro.props;
+// under a tab group: only the settings that sit on one of its tabs
+const list = group ? nodes.filter((n) => group.some((t) => t.label === n.tab)) : nodes;
+const T = {
+  ko: { when: (c: string, v: string) => `<strong>${c}</strong> = <strong>${v}</strong> 일 때`, shows: "나타나는 설정", changes: "바뀌는 항목",
+    tab: "탭", inAdd: "추가되는 입력", inDel: "없어지는 입력", outAdd: "추가되는 출력", outDel: "없어지는 출력", hidden: "숨겨지는 설정", input: "입력", output: "출력" },
+  en: { when: (c: string, v: string) => `When <strong>${c}</strong> = <strong>${v}</strong>`, shows: "shows", changes: "changes",
+    tab: "tab", inAdd: "Added inputs", inDel: "Removed inputs", outAdd: "Added outputs", outDel: "Removed outputs", hidden: "Hidden settings", input: "input", output: "output" },
+}[lang];
+const chips = (n: Reveal) => [
+  ...n.tabs.map((t) => t.label),
+  ...(n.inputsAdded?.length ? [`${T.input} +${n.inputsAdded.length}`] : []),
+  ...(n.outputsAdded?.length ? [`${T.output} +${n.outputsAdded.length}`] : []),
+];
+const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputsAdded?.length;
+---
+{list.map((n) => (
+  <details class="rv">
+    <summary>
+      <svg class="rv-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span class="rv-text">
+        <Fragment set:html={T.when(n.control, n.value)} />{" "}{shows(n) ? T.shows : T.changes}
+        {n.tab && <span class="rv-where">({n.tab} {T.tab})</span>}
+      </span>
+      <span class="rv-chips">{chips(n).map((c) => <span class="rv-chip">{c}</span>)}</span>
+    </summary>
+    <div class="rv-body">
+      {n.hidden?.length && <p class="rv-note"><span>{T.hidden}</span> {n.hidden.join(", ")}</p>}
+      {n.inputsRemoved?.length && <p class="rv-note"><span>{T.inDel}</span> {n.inputsRemoved.join(", ")}</p>}
+      {n.outputsRemoved?.length && <p class="rv-note"><span>{T.outDel}</span> {n.outputsRemoved.join(", ")}</p>}
+      {n.inputsAdded?.length && <><p class="rv-head">{T.inAdd}</p><ParamTable rows={n.inputsAdded} lang={lang} /></>}
+      {n.outputsAdded?.length && <><p class="rv-head">{T.outAdd}</p><ParamTable rows={n.outputsAdded} lang={lang} /></>}
+      {n.tabs.length > 0 && (
+        <Tabs>
+          {n.tabs.map((t) => (
+            <TabItem label={t.label}>
+              <SettingsPanel img={t.img} alt={`${t.label} ${T.tab}`} rows={t.rows} lang={lang} />
+            </TabItem>
+          ))}
+        </Tabs>
+      )}
+      {n.children.length > 0 && <Astro.self nodes={n.children} lang={lang} />}
+    </div>
+  </details>
+))}
+
+<style>
+  .rv { margin-top: 0.75rem; }
+  .rv > summary {
+    display: flex; align-items: center; gap: 0.5rem; list-style: none; cursor: pointer;
+    padding: 0.55rem 0.75rem; border: 1px dashed var(--sl-color-gray-4); border-radius: 0.5rem;
+    color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); line-height: 1.5;
+  }
+  .rv > summary::-webkit-details-marker { display: none; }
+  .rv > summary:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+  .rv[open] > summary { border-style: solid; border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); }
+  .rv-caret { width: 1rem; height: 1rem; flex: none; transition: transform 0.2s ease; }
+  .rv[open] > summary .rv-caret { transform: rotate(90deg); }
+  .rv-text { flex: 1; min-width: 0; }
+  .rv-where { margin-inline-start: 0.35rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
+  .rv-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; }
+  .rv-chip { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--sl-color-accent-low); color: var(--sl-color-text-accent); font-size: var(--sl-text-xs); font-weight: 600; white-space: nowrap; }
+  .rv[open] > summary .rv-chip { background: var(--sl-color-bg); }
+  /* the opened content hangs off a tree line; a nested setting continues the line one step in */
+  .rv-body { margin: 0.25rem 0 0 0.9rem; padding: 0.25rem 0 0.5rem 1rem; border-inline-start: 2px solid var(--sl-color-accent-low); }
+  .rv-body > :first-child { margin-top: 0.5rem; }
+  .rv-note { margin: 0.5rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  .rv-note span, .rv-head { font-weight: 600; color: var(--sl-color-gray-1); }
+  .rv-head { margin: 0.75rem 0 0.25rem; font-size: var(--sl-text-sm); }
+  @media (prefers-reduced-motion: reduce) { .rv-caret { transition: none; } }
+</style>

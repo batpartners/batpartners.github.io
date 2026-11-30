@@ -6,6 +6,7 @@ description: "Curve Tracing generates a robot toolpath that traces the input cur
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
@@ -25,7 +26,7 @@ Curve Tracing generates a robot toolpath that traces the input curves. The **Res
 
 ## Settings (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -33,7 +34,8 @@ Curve Tracing generates a robot toolpath that traces the input curves. The **Res
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="en" />
+</>))}
 
 ## Outputs
 

@@ -6,6 +6,7 @@ description: "This is a component that generates shell deposition toolpaths from
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import Reveals from "../../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
@@ -22,7 +23,7 @@ This page covers the form with <strong>Use AntiOverhang</strong> enabled from th
 
 ## Component
 
-<ComponentShot src="/assets/images/surfaceshell-option_main.png" alt="Surface Shell (Extra Option)" />
+<ComponentShot src="/assets/images/surfaceshell-option_main.png" alt="Surface Shell (AntiOverhang)" />
 
 ## Inputs
 
@@ -30,7 +31,7 @@ This page covers the form with <strong>Use AntiOverhang</strong> enabled from th
 
 ## Settings (GERTY UI)
 
-{d.groups.map((g) => (
+{d.groups.map((g) => (<>
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
@@ -38,7 +39,8 @@ This page covers the form with <strong>Use AntiOverhang</strong> enabled from th
       </TabItem>
     ))}
   </Tabs>
-))}
+  <Reveals nodes={d.reveals} group={g} lang="en" />
+</>))}
 
 ## Outputs
 

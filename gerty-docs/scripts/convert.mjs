@@ -563,7 +563,10 @@ const GROUP_LABELS = {
 };
 
 /** Sidebar labels that differ from the old sidebar's titles (e.g. a merged page). */
-const PAGE_LABELS = { "about/overview": "GERTY Overview", "toolpath/parallelfinishing": "Finishing", "datatype/toolimporter": "Import" };
+const PAGE_LABELS = { "about/overview": "GERTY Overview", "toolpath/parallelfinishing": "Finishing", "datatype/toolimporter": "Import",
+  // second right-click versions: named after the version, not "Option" (user, 2026-11-30)
+  "robot-tool/abbrobot-option": "Joint Jog", "robot-tool/positioner-option": "Define", "robot-tool/createworkbench-option": "Import",
+  "core/code-solver-option": "Multi-Task", "toolpath/solidshell-option": "AntiOverhang", "toolpath/surfaceshell-option": "AntiOverhang" };
 /** Pages whose own sidebar entry goes away because another page's post was folded into them (slug.mjs INTO). */
 const FOLDED_INTO = new Set(["toolpath/flybybranch", "toolpath/parallelfinishing", "toolpath/solidfill"]);
 /** Sidebar groups made from separate pages that are now modes of one component (2026-11-17 plugin). */
@@ -584,9 +587,9 @@ const VERSION_PAGES = {
 const OWN_LABELS = {
   "datatype/tooldata": "Define",
   "robot-tool/abbrobot": "Basic",
-  "robot-tool/positioner": "Basic",
-  "robot-tool/createworkbench": "Basic",
-  "core/code-solver": "Basic",
+  "robot-tool/positioner": "Import",
+  "robot-tool/createworkbench": "Define",
+  "core/code-solver": "Single-Task",
   "toolpath/solidshell": "Basic",
   "toolpath/surfaceshell": "Basic",
 };
