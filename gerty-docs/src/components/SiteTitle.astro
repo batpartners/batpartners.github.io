@@ -1,0 +1,101 @@
+---
+// Starlight's site title with a button before it that hides/shows the left sidebar on wide screens, so a page can use
+// the full width. The choice is kept in localStorage ("gerty-sidebar-collapsed") and set on <html> as
+// data-sidebar-collapsed by the inline head script in astro.config.mjs before the page is painted; the CSS is in
+// src/styles/theme.css. Phones keep Starlight's own menu button, so the button is hidden there.
+import Default from "@astrojs/starlight/components/SiteTitle.astro";
+
+const en = Astro.locals.starlightRoute.locale === "en";
+const { hasSidebar } = Astro.locals.starlightRoute;
+const labels = en ? { hide: "Hide sidebar", show: "Show sidebar" } : { hide: "사이드바 숨기기", show: "사이드바 보이기" };
+---
+
+{
+  hasSidebar && (
+    <button
+      type="button"
+      class="sidebar-toggle"
+      aria-controls="starlight__sidebar"
+      aria-expanded="true"
+      aria-label={labels.hide}
+      title={labels.hide}
+      data-hide={labels.hide}
+      data-show={labels.show}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <path d="M9 4v16" />
+        <path class="chevron" d="M15.5 9.5 13 12l2.5 2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  )
+}
+<Default />
+
+<script>
+  const KEY = "gerty-sidebar-collapsed";
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>(".sidebar-toggle");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const sync = () => {
+    if (!button) return;
+    const collapsed = root.hasAttribute("data-sidebar-collapsed");
+    const label = collapsed ? button.dataset.show! : button.dataset.hide!;
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  };
+  sync();
+
+  button?.addEventListener("click", () => {
+    const collapse = !root.hasAttribute("data-sidebar-collapsed");
+    // Slide only on a click, never on page load (the stored state is applied before the first paint).
+    if (!still) {
+      root.setAttribute("data-sidebar-anim", "");
+      setTimeout(() => root.removeAttribute("data-sidebar-anim"), 400);
+    }
+    root.toggleAttribute("data-sidebar-collapsed", collapse);
+    try {
+      if (collapse) localStorage.setItem(KEY, "1");
+      else localStorage.removeItem(KEY);
+    } catch {}
+    sync();
+  });
+</script>
+
+<style>
+  .sidebar-toggle {
+    display: none;
+  }
+  @media (min-width: 50rem) {
+    .sidebar-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-inline-end: 0.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: var(--sl-color-gray-3);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .sidebar-toggle:hover,
+    .sidebar-toggle:focus-visible {
+      background-color: var(--sl-color-gray-6);
+      color: var(--sl-color-white);
+    }
+    .chevron {
+      transform-origin: 14.25px 12px;
+      transition: transform 0.25s ease;
+    }
+    :global(:root[data-sidebar-collapsed]) .chevron {
+      transform: scaleX(-1);
+    }
+  }
+</style>
