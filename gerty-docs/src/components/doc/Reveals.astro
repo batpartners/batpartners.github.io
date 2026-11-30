@@ -2,7 +2,9 @@
 // Settings that bring up more controls, inputs or outputs (layout B, user 2026-11-30): one collapsed line per
 // "control = value", placed under the tab group that holds the control. Opened, it shows what is added (inputs,
 // outputs, tab panels with markers on the new controls only) and what is hidden, then the next level inside it,
-// nested on a tree line. Data: `reveals` in src/data/components/<page>.mjs (rebuild_reveals.mjs).
+// nested on a tree line. The tabs are split by the component's own tab strips (user 2026-11-30): the strip that
+// holds the control, then the tabs that are new (tinted), then the other strips; a nested setting sits under the
+// strip that holds its control. Settings at one level are exclusive: opening one closes the others. Data: `reveals` in src/data/components/<page>.mjs (rebuild_reveals.mjs).
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import type { Lang, Row, Tab } from "../../data/components/types";
 import SettingsPanel from "./SettingsPanel.astro";
@@ -13,15 +15,28 @@ export interface Reveal {
   inputsAdded?: Row[]; inputsImg?: string; inputsRemoved?: string[]; outputsAdded?: Row[]; outputsImg?: string; outputsRemoved?: string[]; hidden?: string[];
   tabs: Tab[]; children: Reveal[];
 }
-interface Props { nodes?: Reveal[]; lang: Lang; group?: Tab[] }
-const { nodes = [], lang, group } = Astro.props;
+interface Props { nodes?: Reveal[]; lang: Lang; group?: Tab[]; groups?: Tab[][]; known?: string[][]; level?: string }
+const { nodes = [], lang, group, groups = [], level = "top" } = Astro.props;
+// the component's tab strips, as label lists (the page's groups, plus strips a parent setting brought up)
+const known: string[][] = Astro.props.known ?? groups.map((g) => g.map((t) => t.label));
 // under a tab group: only the settings that sit on one of its tabs
 const list = group ? nodes.filter((n) => group.some((t) => t.label === n.tab)) : nodes;
+interface Block { kind: "own" | "new" | "other"; tabs: Tab[]; labels: string[] }
+const blocks = (n: Reveal): Block[] => {
+  const strip = (l: string) => known.findIndex((g) => g.includes(l));
+  const own = strip(n.tab);
+  const out: Block[] = [];
+  const add = (kind: Block["kind"], tabs: Tab[]) => { if (tabs.length) out.push({ kind, tabs, labels: tabs.map((t) => t.label) }); };
+  add("own", n.tabs.filter((t) => own >= 0 && strip(t.label) === own));
+  add("new", n.tabs.filter((t) => strip(t.label) < 0));
+  known.forEach((_, i) => { if (i !== own) add("other", n.tabs.filter((t) => strip(t.label) === i)); });
+  return out;
+};
 const T = {
   ko: { when: (c: string, v: string) => `<strong>${c}</strong> = <strong>${v}</strong> 일 때`, shows: "나타나는 설정", changes: "바뀌는 항목",
-    tab: "탭", inAdd: "추가되는 입력", inDel: "없어지는 입력", outAdd: "추가되는 출력", outDel: "없어지는 출력", hidden: "숨겨지는 설정", input: "입력", output: "출력" },
+    tab: "탭", own: "바뀌는 기존 탭", new: "새로 나타나는 탭", other: "함께 바뀌는 다른 탭", inAdd: "추가되는 입력", inDel: "없어지는 입력", outAdd: "추가되는 출력", outDel: "없어지는 출력", hidden: "숨겨지는 설정", input: "입력", output: "출력" },
   en: { when: (c: string, v: string) => `When <strong>${c}</strong> = <strong>${v}</strong>`, shows: "shows", changes: "changes",
-    tab: "tab", inAdd: "Added inputs", inDel: "Removed inputs", outAdd: "Added outputs", outDel: "Removed outputs", hidden: "Hidden settings", input: "input", output: "output" },
+    tab: "tab", own: "Changed tab", new: "New tabs", other: "Other tabs that change", inAdd: "Added inputs", inDel: "Removed inputs", outAdd: "Added outputs", outDel: "Removed outputs", hidden: "Hidden settings", input: "input", output: "output" },
 }[lang];
 const chips = (n: Reveal) => [
   ...n.tabs.map((t) => t.label),
@@ -31,7 +46,7 @@ const chips = (n: Reveal) => [
 const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputsAdded?.length;
 ---
 {list.map((n) => (
-  <details class="rv">
+  <details class="rv" name={`rv-${level}`}>
     <summary>
       <svg class="rv-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <span class="rv-text">
@@ -50,16 +65,32 @@ const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputs
       {n.outputsAdded?.length && <><p class="rv-head">{T.outAdd}</p>{n.outputsImg
         ? <SettingsPanel img={n.outputsImg} alt={T.outAdd} rows={n.outputsAdded} lang={lang} typed />
         : <ParamTable rows={n.outputsAdded} lang={lang} />}</>}
-      {n.tabs.length > 0 && (
-        <Tabs>
-          {n.tabs.map((t) => (
-            <TabItem label={t.label}>
-              <SettingsPanel img={t.img} alt={`${t.label} ${T.tab}`} rows={t.rows} lang={lang} />
-            </TabItem>
-          ))}
-        </Tabs>
-      )}
-      {n.children.length > 0 && <Astro.self nodes={n.children} lang={lang} />}
+      {(() => {
+        const bs = blocks(n);
+        const next = [...known, ...bs.filter((b) => b.kind === "new").map((b) => b.labels)];
+        const placed = new Set<string>();
+        return <>
+          {bs.map((b) => {
+            const kids = n.children.filter((c) => b.labels.includes(c.tab));
+            kids.forEach((c) => placed.add(c.id));
+            return <>
+              <div class={`rv-strip rv-strip--${b.kind}`}>
+                <p class="rv-strip-head">{T[b.kind]}</p>
+                <Tabs>
+                  {b.tabs.map((t) => (
+                    <TabItem label={t.label}>
+                      <SettingsPanel img={t.img} alt={`${t.label} ${T.tab}`} rows={t.rows} lang={lang} />
+                    </TabItem>
+                  ))}
+                </Tabs>
+              </div>
+              {kids.length > 0 && <Astro.self nodes={kids} lang={lang} known={next} level={n.id} />}
+            </>;
+          })}
+          {n.children.some((c) => !placed.has(c.id)) &&
+            <Astro.self nodes={n.children.filter((c) => !placed.has(c.id))} lang={lang} known={next} level={n.id} />}
+        </>;
+      })()}
     </div>
   </details>
 ))}
@@ -87,5 +118,27 @@ const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputs
   .rv-note { margin: 0.5rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
   .rv-note span, .rv-head { font-weight: 600; color: var(--sl-color-gray-1); }
   .rv-head { margin: 0.75rem 0 0.25rem; font-size: var(--sl-text-sm); }
+  /* one box per tab strip of the component; tabs a setting brings up are tinted */
+  .rv-strip { margin-top: 0.75rem; padding: 0.5rem 0.75rem 0.25rem; border: 1px solid var(--sl-color-hairline); border-radius: 0.5rem; }
+  .rv-strip--new { border-color: var(--sl-color-accent); background: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent); }
+  .rv-strip-head { margin: 0 0 0.25rem; font-size: var(--sl-text-xs); font-weight: 600; letter-spacing: 0.02em; color: var(--sl-color-gray-3); }
+  .rv-strip--new .rv-strip-head { color: var(--sl-color-text-accent); }
+  .rv-strip :global(starlight-tabs) { margin-top: 0; }
   @media (prefers-reduced-motion: reduce) { .rv-caret { transition: none; } }
 </style>
+
+<script>
+  // opening a setting closes the open one at the same level (details name=…); keep the clicked line where it was
+  let last: { s: Element; top: number } | null = null;
+  document.addEventListener("click", (e) => {
+    const s = (e.target as Element | null)?.closest?.(".rv > summary");
+    last = s ? { s, top: s.getBoundingClientRect().top } : null;
+  });
+  document.addEventListener("toggle", (e) => {
+    const d = e.target as HTMLDetailsElement;
+    if (!last || !d.open || last.s.parentElement !== d) return;
+    const dy = last.s.getBoundingClientRect().top - last.top;
+    last = null;
+    if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+  }, true);
+</script>
