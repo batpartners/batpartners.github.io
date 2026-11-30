@@ -74,16 +74,30 @@ header.header {
     transform: translateX(-100%);
     visibility: hidden;
   }
-  /* The page column is centred (Starlight centres it only from 72rem up). */
+  /* The page column is centred on the screen and grows with it (up to 80rem) instead of the fixed 48rem. */
   :root[data-sidebar-collapsed] .content-panel .sl-container {
     margin-inline: auto;
+    max-width: 80rem;
   }
   /* Slides only right after a click (data-sidebar-anim), never when a page loads. */
   :root[data-sidebar-anim] .sidebar-pane {
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
   }
-  :root[data-sidebar-anim] :is(.main-frame, mobile-starlight-toc nav) {
-    transition: padding-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1), inset-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  :root[data-sidebar-anim] :is(.main-frame, mobile-starlight-toc nav, .main-pane, .right-sidebar-container) {
+    transition: padding-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1), inset-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+/* With the table of contents on the right (72rem up): Starlight sizes that column from the page width, so without
+   the left sidebar it grows and pushes the page off-centre. Here it keeps the sidebar width, and the page gets an
+   equal empty column on the left, so the page sits in the middle of the screen. */
+@media (min-width: 72rem) {
+  :root[data-has-toc][data-sidebar-collapsed] .right-sidebar-container {
+    width: var(--sl-sidebar-width);
+  }
+  :root[data-has-sidebar][data-has-toc][data-sidebar-collapsed] .main-pane {
+    width: calc(100% - var(--sl-sidebar-width));
+    padding-inline-start: var(--sl-sidebar-width);
   }
 }
 
