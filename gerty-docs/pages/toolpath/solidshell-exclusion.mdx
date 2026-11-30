@@ -1,0 +1,88 @@
+---
+title: "Solid Shell"
+description: "닫힌 솔리드 형상에서 외곽(Shell) 적층 툴패스를 생성하는 컴포넌트이다."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../data/components/solidshell-exclusion.mjs";
+import ModeBadge from "../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Exclusion" lang="ko" kind="option" />
+
+닫힌 솔리드 형상(Brep 또는 Mesh)에서 외곽(Shell) 적층 툴패스를 생성하는 컴포넌트이다. 레이어 높이와 비드 폭, 외곽 경로 방식(Contour 또는 Zigzag 위빙), 타겟 평면의 틸팅, Seam(시작점)과 와이핑을 설정할 수 있으며, 형상이 큰 경우 파트로 나누어 작업 데이터를 내보낼 수 있다. 아이콘 우클릭 메뉴에서 `Use AntiOverhang` 을 켜면 오버행 보강용 입력이 추가된다. `Use Exclusion` 을 켜면 제외체와 겹치는 부분을 빼고 슬라이싱한다.
+
+이 페이지는 아이콘 우클릭 메뉴에서 <strong>Use Exclusion</strong> 을 켠 형태를 설명한다. 이 형태에는 <strong>Exclusion</strong> 입력과 <strong>Exclusion</strong> 탭(<strong>Exclusion Mode</strong>, <strong>Exclusion Clearance</strong>)이 추가된다. 제외체와 겹치는 부분을 불리언 디퍼런스로 모델링하지 않아도 슬라이싱 결과에서 빠진다.
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Exclusion" }, { text: "기본 → Solid Shell", href: "/toolpath/solidshell/" }]} />
+
+## 컴포넌트
+
+<ComponentShot src="/assets/images/solidshell-exclusion_main.png" alt="Solid Shell (Use Exclusion)" />
+
+## 입력
+
+<ParamTable rows={d.inputs} lang="ko" />
+
+## 설정 (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## 출력
+
+<ParamTable rows={d.outputs} lang="ko" />
+
+## 사용 순서
+
+<Steps>
+
+1. **Model** 에 닫힌 솔리드 형상(Brep 또는 Mesh)을 연결한다. Seam 위치를 커브로 정하려면 **Seams** 를 연결한다.
+2. 제외할 형상(닫힌 Brep 또는 Mesh)을 **Exclusion** 에 연결하고, **Exclusion** 탭에서 빼는 방식(**Exclusion Mode**: Subtract / Clip)과 여유 거리(**Exclusion Clearance**, mm)를 정한다.
+3. **Reference Plane** 은 빌드 플레이트 방향에 맞춘다(기본값 WorldXY). 엣지 주변 타겟을 기울이려면 **Edges** 를 연결한다.
+4. **Slicing** 탭에서 레이어 높이·첫 레이어 높이, **Tolerance**, 단면 계산 방식(**Section Proxy**)을 정한다.
+5. **Shell** 탭에서 **Shell Type** 과 비드 폭(**Layer Width**)을 정한다. Contour 는 **Setback**, **Outline Shells**, **Path Order** 로, Zigzag 는 **Shell Thickness** 와 **Zigzag** · **Relief** 탭으로 위빙 패턴을 조정한다.
+6. 오버행이나 엣지에 맞춰 기울여야 하면 **Tilt** 탭을, 시작점(Seam)과 와이핑을 조정하려면 **Seam** 탭을 쓴다.
+7. **Shell ToolPaths** 출력을 [Deposition Builder](/toolpath/depositionbuilder/) 또는 [WAAM Builder](/toolpath/waambuilder/) 에, 내부를 채우려면 **Shell Profile** 을 [Solid Fill](/toolpath/solidfill/) 의 **Shell Profile** 입력에 연결한다.
+
+</Steps>
+
+## 주의 사항
+
+<Aside type="tip">
+  형상이 크면 **Partition** 탭의 **Part Count** 로 모델을 N 등분하고 **Part Number** 로 슬라이싱할 파트(1\~N)를 골라 나누어 내보냅니다.
+</Aside>
+
+<Aside type="note">
+  **Shell Type** 을 Zigzag 로 바꾸면 **Zigzag** · **Relief** 탭과 컴포넌트의 **Phase Pattern** 입력이 나타나고, **Setback** 과 **Outline Shells** 는 숨겨집니다.
+</Aside>
+
+<Aside type="note">
+  **Exclusion Mode** 의 Clip 은 Contour 전용입니다. **Shell Type** 이 Zigzag 이면 경고를 띄우고 Subtract 로 처리합니다.
+</Aside>
+
+<Aside type="tip">
+  [Solid Fill](/toolpath/solidfill/) 은 **Shell Profile** 을 통해 제외 영역을 그대로 따릅니다. 제외면 옆 채움을 기울이려면 [Solid Fill (Use Exclusion)](/toolpath/solidfill-exclusion/) 을 씁니다.
+</Aside>
+
+## 관련 항목
+
+<RelatedLinks links={[
+  { title: "Solid Fill", description: "Shell Profile 을 기준으로 내부 채움", href: "/toolpath/solidfill/" },
+  { title: "Deposition Builder", description: "적층 경로를 압출 시작·이동·종료·와이프로 분리", href: "/toolpath/depositionbuilder/" },
+  { title: "WAAM Builder", description: "WAAM 적층 경로를 레이어 종류별로 분리", href: "/toolpath/waambuilder/" },
+  { title: "Solid Shell", description: "닫힌 솔리드 형상의 외곽 적층 경로 (기본)", href: "/toolpath/solidshell/" },
+  { title: "Solid Fill (Use Exclusion)", description: "제외면 옆 채움을 기울이는 Solid Fill", href: "/toolpath/solidfill-exclusion/" },
+  { title: "Solid Shell (Extra Option)", description: "Use AntiOverhang: Overhang Density / Max Angle 입력 추가", href: "/toolpath/solidshell-option/" },
+]} />

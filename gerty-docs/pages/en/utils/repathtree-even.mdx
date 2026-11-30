@@ -1,0 +1,56 @@
+---
+title: "Repath Tree"
+description: "This component reassigns the branch paths of a DataTree while keeping the branch contents."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../../data/components/repathtree-even.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Even Numbered Path" lang="en" kind="mode" />
+
+This component reassigns the branch paths of a DataTree while keeping the branch contents. Right-click the component to pick one of three patterns (**Sequential Path** / **Odd Numbered Path** / **Even Numbered Path**); this page describes **Even Numbered Path**, selected from the right-click menu. This mode assigns the branch paths {'{'}0{'}'}, {'{'}2{'}'}, {'{'}4{'}'}… (even numbers). The other patterns are covered in [Sequential Path](/en/utils/repathtree/) or [Odd Numbered Path](/en/utils/repathtree-odd/).
+
+<DocTags tags={[{ text: "Utils", tone: "accent" }, { text: "Even Numbered Path" }, { text: "Sequential Path → Repath Tree", href: "/en/utils/repathtree/" }, { text: "Odd Numbered Path → Repath Tree", href: "/en/utils/repathtree-odd/" }]} />
+
+## Component
+
+<ComponentShot src="/assets/images/repathtree-even_main.png" alt="Repath Tree (Even Numbered Path)" />
+
+## Inputs
+
+<ParamTable rows={d.inputs} lang="en" />
+
+## Outputs
+
+<ParamTable rows={d.outputs} lang="en" />
+
+## How to use
+
+<Steps>
+
+1. Connect the DataTree to **Tree**.
+2. Pick **Even Numbered Path** from the component's right-click menu.
+3. Take the DataTree with reassigned branch paths from the **Tree** output.
+
+</Steps>
+
+## Notes
+
+<Aside type="note">
+  **Sequential Path**: assigns the branches {'{'}0{'}'}, {'{'}1{'}'}, {'{'}2{'}'}…. **Odd Numbered Path**: {'{'}1{'}'}, {'{'}3{'}'}, {'{'}5{'}'}…. **Even Numbered Path**: {'{'}0{'}'}, {'{'}2{'}'}, {'{'}4{'}'}….
+</Aside>
+
+## Related
+
+<RelatedLinks links={[
+  { title: "Repath Tree (Sequential Path)", description: "Assigns {0}, {1}, {2}…", href: "/en/utils/repathtree/" },
+  { title: "Repath Tree (Odd Numbered Path)", description: "Assigns {1}, {3}, {5}… (odd numbers)", href: "/en/utils/repathtree-odd/" },
+  { title: "Extract PathIdx", description: "Read an index from branch paths", href: "/en/utils/extractpathidx/" },
+  { title: "Tree Branch", description: "Take one branch", href: "/en/utils/treebranch/" },
+]} />

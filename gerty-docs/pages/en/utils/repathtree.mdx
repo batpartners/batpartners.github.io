@@ -10,10 +10,13 @@ import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../../data/components/repathtree.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
 
-This component reassigns the branch paths of a DataTree while keeping the branch contents. Right-click the component and pick one of three patterns from the context menu (**Sequential Path** / **Odd Numbered Path** / **Even Numbered Path**). The default is **Sequential Path**.
+<ModeBadge mode="Sequential Path" lang="en" kind="mode" />
 
-<DocTags tags={[{ text: "Utils", tone: "accent" }]} />
+This component reassigns the branch paths of a DataTree while keeping the branch contents. Right-click the component to pick one of three patterns (**Sequential Path** / **Odd Numbered Path** / **Even Numbered Path**); this page describes **Sequential Path**, the default. This mode assigns the branch paths {'{'}0{'}'}, {'{'}1{'}'}, {'{'}2{'}'}…. The other patterns are covered in [Odd Numbered Path](/en/utils/repathtree-odd/) or [Even Numbered Path](/en/utils/repathtree-even/).
+
+<DocTags tags={[{ text: "Utils", tone: "accent" }, { text: "Sequential Path" }, { text: "Odd Numbered Path → Repath Tree", href: "/en/utils/repathtree-odd/" }, { text: "Even Numbered Path → Repath Tree", href: "/en/utils/repathtree-even/" }]} />
 
 ## Component
 
@@ -32,7 +35,7 @@ This component reassigns the branch paths of a DataTree while keeping the branch
 <Steps>
 
 1. Connect the DataTree to **Tree**.
-2. Right-click the component and pick the pattern (**Sequential Path** / **Odd Numbered Path** / **Even Numbered Path**).
+2. Check that **Sequential Path** is selected in the component's right-click menu (the default).
 3. Take the DataTree with reassigned branch paths from the **Tree** output.
 
 </Steps>
@@ -46,6 +49,8 @@ This component reassigns the branch paths of a DataTree while keeping the branch
 ## Related
 
 <RelatedLinks links={[
+  { title: "Repath Tree (Odd Numbered Path)", description: "Assigns {1}, {3}, {5}… (odd numbers)", href: "/en/utils/repathtree-odd/" },
+  { title: "Repath Tree (Even Numbered Path)", description: "Assigns {0}, {2}, {4}… (even numbers)", href: "/en/utils/repathtree-even/" },
   { title: "Extract PathIdx", description: "Read an index from branch paths", href: "/en/utils/extractpathidx/" },
   { title: "Tree Branch", description: "Take one branch", href: "/en/utils/treebranch/" },
 ]} />

@@ -10,10 +10,13 @@ import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../../data/components/seamdata.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
 
-Defines the start and end phase data of a welding seam. Allows detailed specification of timing and arc conditions across three phases: Ignition, Heat, and End. Typically, the same values are maintained for an entire seam or across multiple seams. Right-click the component to choose the wire-feed unit, **WireFeed(m/min)** or **WireFeed(mm/s)**; this page is based on **WireFeed(m/min)**, the default.
+<ModeBadge mode="WireFeed(m/min)" lang="en" kind="mode" />
 
-<DocTags tags={[{ text: "DataType", tone: "accent" }]} />
+Defines the start and end phase data of a welding seam. Allows detailed specification of timing and arc conditions across three phases: Ignition, Heat, and End. Typically, the same values are maintained for an entire seam or across multiple seams. Right-click the component to choose the wire-feed unit, **WireFeed(m/min)** or **WireFeed(mm/s)**; this page describes **WireFeed(m/min)**, the default. To enter the wire feed in mm/s, use the [WireFeed(mm/s)](/en/datatype/seamdata-mms/) mode.
+
+<DocTags tags={[{ text: "DataType", tone: "accent" }, { text: "WireFeed(m/min) mode" }, { text: "WireFeed(mm/s) mode → SeamData", href: "/en/datatype/seamdata-mms/" }]} />
 
 ## Component
 
@@ -68,6 +71,7 @@ Defines the start and end phase data of a welding seam. Allows detailed specific
 ## Related
 
 <RelatedLinks links={[
+  { title: "SeamData (WireFeed mm/s)", description: "Mode with the wire feed in mm/s", href: "/en/datatype/seamdata-mms/" },
   { title: "WeldData", description: "Weld-phase parameters", href: "/en/datatype/welddata/" },
   { title: "WeaveData", description: "Weaving motion", href: "/en/datatype/weavedata/" },
   { title: "ArcMove", description: "Arc welding move", href: "/en/instruction/arcmove/" },

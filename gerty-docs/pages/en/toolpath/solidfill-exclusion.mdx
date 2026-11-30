@@ -1,0 +1,77 @@
+---
+title: "Solid Fill"
+description: "This is a deposition toolpath component that fills the inside of the shell with a Linear or Concentric pattern, based on the Shell Profile."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../../data/components/solidfill-exclusion.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Exclusion" lang="en" kind="option" />
+
+This is a deposition toolpath component that fills the inside of the shell with a Linear (parallel-line) or Concentric (offset-ring) pattern, based on the Shell Profile. You can set the pattern angles and phase, the number of top and bottom solid layers, the infill density and gaps, tilting near walls, and wiping and seam placement. Enabling `Use Exclusion` from the icon's right-click menu adds an input and settings that tilt the infill next to the exclusion face.
+
+This page covers the form with <strong>Use Exclusion</strong> enabled from the icon's right-click menu. It adds the <strong>Exclusion</strong> input, whose surface normals are read, and <strong>Excl Relative</strong> and <strong>Excl Tilt(°)</strong> on the <strong>Tilt</strong> tab, which tilt the infill next to the exclusion face. The exclusion region left out of the infill follows the <strong>Shell Profile</strong> from [Solid Shell (Use Exclusion)](/en/toolpath/solidshell-exclusion/).
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Exclusion" }, { text: "Basic → Solid Fill", href: "/en/toolpath/solidfill/" }]} />
+
+## Component
+
+<ComponentShot src="/assets/images/solidfill-exclusion_main.png" alt="Solid Fill (Use Exclusion)" />
+
+## Inputs
+
+<ParamTable rows={d.inputs} lang="en" />
+
+## Settings (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## Outputs
+
+<ParamTable rows={d.outputs} lang="en" />
+
+## How to use
+
+<Steps>
+
+1. Connect the **Shell Profile** output of [Solid Shell (Use Exclusion)](/en/toolpath/solidshell-exclusion/) to **Shell Profile**. To tilt the infill near walls, connect the sliced geometry to **Model**; to tilt it smoothly next to the exclusion face, connect the same objects as Solid Shell's **Exclusion** to **Exclusion**.
+2. Choose the **Pattern** in the **Pattern** tab. For Linear, set the line pattern with **Type**, **Rotation(°)**, **Phase Shift** and so on (with Type set to Custom, use the **Pattern Angles** input); for Concentric, set the ring order with **Path Order**.
+3. In the **Infill** tab, set the number of top and bottom solid layers (**Top Layers**, **Bottom Layers**), the gap to the shell and skin (**Fill Gap**) and the interior density (**Infill Density**).
+4. If needed, adjust the tilt next to the exclusion face (**Excl Relative**, **Excl Tilt(°)**), **Wall Tilt Weight** and **Tilt Ramp** in the **Tilt** tab, and **Wipe Dist** and (for Concentric) the seam placement in the **Seam** tab.
+5. Connect the **Infill ToolPaths** output to [Deposition Builder](/en/toolpath/depositionbuilder/) or [WAAM Builder](/en/toolpath/waambuilder/).
+
+</Steps>
+
+## Notes
+
+<Aside type="note">
+  Setting **Pattern** to Concentric hides **Type**, **Rotation(°)**, **Phase Shift**, **Alt Connect** and **Raster**, and shows **Path Order** and the seam placement settings in the **Seam** tab (**Seam**, **Seam Spread**, **Ring Spread**, **Seam Offset**).
+</Aside>
+
+<Aside type="note">
+  Turning on **Excl Relative** (Relative) shows **Excl Tilt Weight** instead of **Excl Tilt(°)**: the tilt is the angle between Z and the face normal times this value.
+</Aside>
+
+## Related
+
+<RelatedLinks links={[
+  { title: "Solid Fill", description: "Basic form, Use Exclusion off", href: "/en/toolpath/solidfill/" },
+  { title: "Solid Shell (Use Exclusion)", description: "Slices without the overlap with exclusion bodies", href: "/en/toolpath/solidshell-exclusion/" },
+  { title: "Solid Shell", description: "Shell paths of a closed solid", href: "/en/toolpath/solidshell/" },
+  { title: "Deposition Builder", description: "Splits deposition paths into extrusion start, move, end and wipe", href: "/en/toolpath/depositionbuilder/" },
+  { title: "WAAM Builder", description: "Splits WAAM paths by layer kind", href: "/en/toolpath/waambuilder/" },
+]} />

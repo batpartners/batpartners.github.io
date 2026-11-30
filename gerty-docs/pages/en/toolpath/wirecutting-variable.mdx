@@ -1,0 +1,70 @@
+---
+title: "WireCutting"
+description: "The From Curves mode of the WireCutting component, which generates a hot-wire cutting toolpath from two rail curves."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../../data/components/wirecutting-variable.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Variable Parameters" lang="en" kind="option" />
+
+This page covers the **From Curves** mode of the **WireCutting** component with **Use Variable Parameters** turned on in the right-click menu. The origin position on each span then comes from the **Parameter** input (a list of numbers or a guide curve) instead of the **Parameter** slider on the **Cutting** tab, so the origin can change along the cut. It generates a hot-wire cutting toolpath from two rail curves (**Rail A**, **Rail B**), placing target planes at the **Spacing** interval along the spans of the ruled surface the two rails define. Connecting a Point or Curve to the optional **Wrist** input steers the target Z direction toward it. The settings are split into the **Cutting** (target spacing), **Path** (cutting direction, tool orientation, extension), **Wrist** (Wrist assignment) and **Preview** tabs. The **From Surface** mode, which takes a ruled surface as input, has its own page: [WireCutting (From Surface)](/en/toolpath/wirecuttingfromsrf/). The basic form with this option off is covered in [WireCutting (From Curves)](/en/toolpath/wirecuttingfromcrvs/).
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }]} />
+
+## Component
+
+<ComponentShot src="/assets/images/wirecutting-variable_main.png" alt="WireCutting (Use Variable Parameters)" />
+
+## Inputs
+
+<ParamTable rows={d.inputs} lang="en" />
+
+## Settings (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## Outputs
+
+<ParamTable rows={d.outputs} lang="en" />
+
+## How to use
+
+<Steps>
+
+1. Check that **From Curves** is selected in the component's right-click menu, and turn on **Use Variable Parameters**.
+2. Connect the two rail curves that define the ruled surface to **Rail A** and **Rail B**. Curve lists are paired by index, and each pair produces one branch in the outputs.
+3. Set the target spacing (**Spacing**, mm) in the **Cutting** tab, and connect a list of numbers from 0.0 to 1.0 or a guide curve to the **Parameter** input to place the origin on each span.
+4. Set the cutting direction (**Dir Flip**), tool orientation (**Tool Flip**) and the start/end extension (**Extension**, mm) in the **Path** tab.
+5. To steer the tool direction (target Z), connect a Point or Curve to **Wrist**, then set how it is assigned (**Wrist Mode**) and the Sweep guide shape (**Wrist Blend**) in the **Wrist** tab.
+6. Connect the **Target Planes** output to the **Target Plane** input of [RobTarget](/en/datatype/robtarget/) to make robot targets.
+
+</Steps>
+
+## Notes
+
+<Aside type="note">
+  A list of numbers on **Parameter** is used as samples spread evenly along the cutting direction, linearly interpolated in between. With a guide curve, the point on each span closest to the curve becomes the origin. One branch (for curves, one item) belongs to one rail pair; a single one applies to all pairs.
+</Aside>
+
+## Related
+
+<RelatedLinks links={[
+  { title: "WireCutting (From Curves)", description: "Basic form, Use Variable Parameters off", href: "/en/toolpath/wirecuttingfromcrvs/" },
+  { title: "WireCutting (From Surface)", description: "From Surface mode of the same component: hot-wire cutting from a ruled surface", href: "/en/toolpath/wirecuttingfromsrf/" },
+  { title: "RobTarget", description: "Turns target planes into robot targets", href: "/en/datatype/robtarget/" },
+]} />

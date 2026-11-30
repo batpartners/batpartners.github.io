@@ -405,7 +405,7 @@ export const inputs = [
     "en": "Reinforcement density curve (0–1) over overhang severity (0 to Max Overhang Angle). Connect the output list of Range(0, 1, N) passed through a Graph Mapper. A density of 1 reinforces every plane; 0 adds no reinforcement."
   },
   {
-    "name": "Max Overhang Angle",
+    "name": "Max Angle",
     "type": "Number",
     "optional": true,
     "ko": "Overhang Density 곡선의 정의역 상한이 되는 오버행 각도 (°)이다. 연결하지 않으면 90 을 사용한다.",

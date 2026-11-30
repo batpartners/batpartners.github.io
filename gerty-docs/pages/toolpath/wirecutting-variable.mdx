@@ -1,0 +1,70 @@
+---
+title: "WireCutting"
+description: "WireCutting 컴포넌트의 From Curves 모드로, 두 레일 커브로부터 열선 절단용 툴패스를 생성한다."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../data/components/wirecutting-variable.mjs";
+import ModeBadge from "../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Variable Parameters" lang="ko" kind="option" />
+
+**WireCutting** 컴포넌트의 **From Curves** 모드에서 우클릭 메뉴의 **Use Variable Parameters** 를 켠 형태를 설명한다. 이 형태에서는 Span 위 원점 위치를 **Cutting** 탭의 **Parameter** 슬라이더 대신 **Parameter** 입력(숫자 리스트 또는 가이드 커브)으로 정하므로, 절단 진행에 따라 원점 위치를 바꿀 수 있다. 두 레일 커브(**Rail A**, **Rail B**)로부터 열선 절단용 툴패스를 생성하며, 두 레일이 정의하는 룰드 서피스의 Span 을 따라 **Spacing** 간격으로 타겟 평면을 만든다. 선택 입력 **Wrist** 에 Point 또는 Curve 를 연결하면 타겟 Z 방향을 그쪽으로 지향시킨다. 설정은 **Cutting**(타겟 간격), **Path**(절단 방향·툴 방향·연장), **Wrist**(Wrist 배분), **Preview** 탭으로 나뉜다. 룰드 서피스를 입력으로 쓰는 **From Surface** 모드는 [WireCutting (From Surface)](/toolpath/wirecuttingfromsrf/) 페이지에서 따로 다룬다. 이 옵션을 끈 기본 형태는 [WireCutting (From Curves)](/toolpath/wirecuttingfromcrvs/) 에서 다룬다.
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }]} />
+
+## 컴포넌트
+
+<ComponentShot src="/assets/images/wirecutting-variable_main.png" alt="WireCutting (Use Variable Parameters)" />
+
+## 입력
+
+<ParamTable rows={d.inputs} lang="ko" />
+
+## 설정 (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## 출력
+
+<ParamTable rows={d.outputs} lang="ko" />
+
+## 사용 순서
+
+<Steps>
+
+1. 컴포넌트 우클릭 메뉴에서 **From Curves** 가 선택되어 있는지 확인하고 **Use Variable Parameters** 를 켠다.
+2. **Rail A**, **Rail B** 에 룰드 서피스를 정의할 두 레일 커브를 연결한다. 커브 리스트를 연결하면 인덱스 순서로 쌍을 이루고, 쌍마다 출력의 가지(branch)가 하나씩 만들어진다.
+3. **Cutting** 탭에서 타겟 간격(**Spacing**, mm)을 정하고, **Parameter** 입력에 Span 위 원점 위치를 정할 0.0–1.0 숫자 리스트 또는 가이드 커브를 연결한다.
+4. **Path** 탭에서 절단 방향(**Dir Flip**), 툴 방향(**Tool Flip**), 시작·끝 연장(**Extension**, mm)을 정한다.
+5. 툴 방향(타겟 Z)을 지향시키려면 **Wrist** 에 Point 또는 Curve 를 연결하고, **Wrist** 탭에서 배분 방식(**Wrist Mode**)과 Sweep 가이드 형태(**Wrist Blend**)를 정한다.
+6. **Target Planes** 출력을 [RobTarget](/datatype/robtarget/) 의 **Target Plane** 입력에 연결해 로봇 타겟으로 만든다.
+
+</Steps>
+
+## 주의 사항
+
+<Aside type="note">
+  **Parameter** 에 숫자 리스트를 연결하면 절단 진행 방향으로 고르게 놓이는 샘플로 쓰고, 사이는 선형 보간합니다. 가이드 커브를 연결하면 Span 마다 커브에 가장 가까운 점이 원점이 됩니다. 브랜치(커브는 항목) 하나가 레일 쌍 하나에 대응하며, 하나만 연결하면 모든 쌍에 공통으로 씁니다.
+</Aside>
+
+## 관련 항목
+
+<RelatedLinks links={[
+  { title: "WireCutting (From Curves)", description: "Use Variable Parameters 를 끈 기본 형태", href: "/toolpath/wirecuttingfromcrvs/" },
+  { title: "WireCutting (From Surface)", description: "같은 컴포넌트의 From Surface 모드, 룰드 서피스로 열선 절단", href: "/toolpath/wirecuttingfromsrf/" },
+  { title: "RobTarget", description: "타겟 평면을 로봇 타겟으로 변환", href: "/datatype/robtarget/" },
+]} />

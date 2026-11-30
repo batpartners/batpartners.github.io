@@ -24,13 +24,13 @@ export const main = "rapiddecontructor_main.png";
 
 export const outputs = [
   {
-    "name": "Data Str.",
+    "name": "ProgramData",
     "type": "String",
     "ko": "<strong>ProgramData</strong> 의 RAPID 코드 문자열(프로그램 데이터 소스)이다.",
     "en": "RAPID code string of the <strong>ProgramData</strong> (program data source)."
   },
   {
-    "name": "Instruction Str.",
+    "name": "Instructions",
     "type": "String",
     "ko": "<strong>Instructions</strong> 의 RAPID 코드 문자열(인스트럭션 소스)이다.",
     "en": "RAPID code string of the <strong>Instructions</strong> (instruction source)."

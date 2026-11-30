@@ -11,9 +11,9 @@ import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../data/components/solidfill.mjs";
 
-Shell Profile 을 기준으로 외곽(Shell) 내부를 Linear(평행선) 또는 Concentric(동심 링) 패턴으로 채우는 적층 툴패스 컴포넌트이다. 패턴 각도와 위상, 상·하단 솔리드 레이어 수, 채움 밀도와 간격, 벽 근처 틸팅, 와이핑과 Seam 배치를 설정할 수 있다. 아이콘 우클릭 메뉴에는 `Use Exclusion` 옵션도 있다.
+Shell Profile 을 기준으로 외곽(Shell) 내부를 Linear(평행선) 또는 Concentric(동심 링) 패턴으로 채우는 적층 툴패스 컴포넌트이다. 패턴 각도와 위상, 상·하단 솔리드 레이어 수, 채움 밀도와 간격, 벽 근처 틸팅, 와이핑과 Seam 배치를 설정할 수 있다. 아이콘 우클릭 메뉴에서 `Use Exclusion` 을 켜면 제외면 옆 채움을 기울이는 입력과 설정이 추가된다([Solid Fill (Use Exclusion)](/toolpath/solidfill-exclusion/)).
 
-<DocTags tags={[{ text: "ToolPath", tone: "accent" }]} />
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Use Exclusion → Exclusion", href: "/toolpath/solidfill-exclusion/" }]} />
 
 ## 컴포넌트
 
@@ -57,13 +57,10 @@ Shell Profile 을 기준으로 외곽(Shell) 내부를 Linear(평행선) 또는 
   **Pattern** 을 Concentric 으로 바꾸면 **Type**, **Rotation(°)**, **Phase Shift**, **Alt Connect**, **Raster** 가 숨겨지고, **Path Order** 와 **Seam** 탭의 Seam 배치 설정(**Seam**, **Seam Spread**, **Ring Spread**, **Seam Offset**)이 나타납니다.
 </Aside>
 
-<Aside type="note">
-  아이콘 우클릭 메뉴의 `Use Exclusion` 옵션은 아직 이 문서에서 다루지 않습니다.
-</Aside>
-
 ## 관련 항목
 
 <RelatedLinks links={[
+  { title: "Solid Fill (Use Exclusion)", description: "제외면 옆 채움을 기울이는 형태", href: "/toolpath/solidfill-exclusion/" },
   { title: "Solid Shell", description: "닫힌 솔리드의 외곽 적층 경로", href: "/toolpath/solidshell/" },
   { title: "Deposition Builder", description: "적층 경로를 압출 시작·이동·종료·와이프로 분리", href: "/toolpath/depositionbuilder/" },
   { title: "WAAM Builder", description: "WAAM 적층 경로를 레이어 종류별로 분리", href: "/toolpath/waambuilder/" },

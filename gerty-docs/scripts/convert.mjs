@@ -569,8 +569,17 @@ const FOLDED_INTO = new Set(["toolpath/flybybranch", "toolpath/parallelfinishing
 /** Sidebar groups made from separate pages that are now modes of one component (2026-11-17 plugin). */
 const MODE_GROUPS = [
   { label: "Flyby", items: [["toolpath/flybybranch", "Between Branches"], ["toolpath/flybytree", "Between Inputs"]] },
-  { label: "WireCutting", items: [["toolpath/wirecuttingfromcrvs", "From Curves"], ["toolpath/wirecuttingfromsrf", "From Surface"]] },
+  { label: "WireCutting", items: [["toolpath/wirecuttingfromcrvs", "From Curves"], ["toolpath/wirecuttingfromsrf", "From Surface"], ["toolpath/wirecutting-variable", "Variable Parameters"]] },
 ];
+/** Pages of right-click versions that have no post (2026-11-30): added after the page they belong to. A plain item
+ *  becomes a group (its own page labelled `own`); in an existing group they go after that page's entries. */
+const VERSION_PAGES = {
+  "datatype/seamdata": { own: "WireFeed (m/min)", add: [["datatype/seamdata-mms", "WireFeed (mm/s)"]] },
+  "datatype/welddata": { own: "WireFeed (m/min)", add: [["datatype/welddata-mms", "WireFeed (mm/s)"]] },
+  "toolpath/solidfill": { own: "Basic", add: [["toolpath/solidfill-exclusion", "Exclusion"]] },
+  "toolpath/solidshell": { add: [["toolpath/solidshell-exclusion", "Exclusion"]] },
+  "utils/repathtree": { own: "Sequential", add: [["utils/repathtree-odd", "Odd Numbered"], ["utils/repathtree-even", "Even Numbered"]] },
+};
 /** Label of a group's own page when it is listed as the group's first entry (the group title shows the group name). */
 const OWN_LABELS = {
   "datatype/tooldata": "Define",
@@ -638,6 +647,19 @@ function buildSidebar() {
       g.items = g.items.filter((i) => !mg.items.some(([s]) => s === i.slug));
       g.items.splice(at, 0, { label: mg.label, collapsed: true, items: mg.items.map(([slug, label]) => ({ slug, label })) });
     }
+  }
+  for (const [slug, v] of Object.entries(VERSION_PAGES)) {
+    const add = v.add.map(([s, label]) => ({ slug: s, label }));
+    const place = (items) => {
+      const i = items.findIndex((x) => x.slug === slug);
+      if (i >= 0) {
+        if (!v.own) items.push(...add); // the page's own group: after its other versions (menu order)
+        else items[i] = { label: items[i].label, collapsed: true, items: [{ slug, label: v.own }, ...add] };
+        return true;
+      }
+      return items.some((x) => x.items && place(x.items));
+    };
+    if (!groups.some((g) => place(g.items))) warn(`Sidebar: no entry for ${slug} — its version pages are left out`);
   }
   // Pages that exist but are not in the old sidebar go to the end of their section.
   const sectionGroup = new Map(groups.map((g) => [g.items.find((i) => i.slug)?.slug?.split("/")[0], g]));

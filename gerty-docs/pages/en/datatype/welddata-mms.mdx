@@ -1,0 +1,63 @@
+---
+title: "WeldData"
+description: "Defines the parameters of the active weld phase, while the arc is established."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../../data/components/welddata-mms.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="WireFeed(mm/s)" lang="en" kind="mode" />
+
+Defines the parameters of the active weld phase, while the arc is established. It specifies the welding speed, voltage, wire-feed conditions and other parameters applied along the seam. Right-click the component to choose the wire-feed unit, **WireFeed(m/min)** or **WireFeed(mm/s)**; this page describes **WireFeed(mm/s)**, selected from the right-click menu. In this mode the wire feed speed in the **Weld ArcData** tab is set in mm/s (**WireFeed(mm/s)**). To enter it in m/min, use the [WireFeed(m/min)](/en/datatype/welddata/) mode.
+
+<DocTags tags={[{ text: "DataType", tone: "accent" }, { text: "WireFeed(mm/s) mode" }, { text: "WireFeed(m/min) mode → WeldData", href: "/en/datatype/welddata/" }]} />
+
+## Component
+
+<ComponentShot src="/assets/images/welddata-mms_main.png" alt="WeldData (WireFeed mm/s)" />
+
+## Inputs
+
+<ParamTable rows={d.inputs} lang="en" />
+
+## Settings (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## Outputs
+
+<ParamTable rows={d.outputs} lang="en" />
+
+## How to use
+
+<Steps>
+
+1. Connect the weld program number (schedule) and weld mode to **Weld Sched**. If needed, connect the wirefeed1 weighting to **Weight**, and for weaving connect a [WeaveData](/en/datatype/weavedata/) to **WeaveData**.
+2. Type the variable name in **Name** (WeldData tab).
+3. Set **Voltage**, **WireFeed(mm/s)**, **Control** and **Current** in the **Weld ArcData** tab, and **Weld Speed(mm/s)** in the **Weld Param** tab.
+4. Connect the **WeldData** output to the **WeldData** input of [ArcMove](/en/instruction/arcmove/).
+
+</Steps>
+
+## Related
+
+<RelatedLinks links={[
+  { title: "WeldData (WireFeed m/min)", description: "Default mode: wire feed in m/min", href: "/en/datatype/welddata/" },
+  { title: "SeamData", description: "Seam start and end data", href: "/en/datatype/seamdata/" },
+  { title: "WeaveData", description: "Weaving motion", href: "/en/datatype/weavedata/" },
+  { title: "ArcMove", description: "Arc welding move", href: "/en/instruction/arcmove/" },
+]} />

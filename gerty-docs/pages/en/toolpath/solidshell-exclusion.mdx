@@ -1,0 +1,88 @@
+---
+title: "Solid Shell"
+description: "This is a component that generates shell deposition toolpaths from a closed solid geometry."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../../data/components/solidshell-exclusion.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Exclusion" lang="en" kind="option" />
+
+This is a component that generates shell deposition toolpaths from a closed solid geometry (Brep or Mesh). You can set the layer height and bead width, the shell method (Contour or Zigzag weaving), target plane tilting, and the seam (start point) and wiping. For a large geometry, the work data can be exported in parts. Enabling `Use AntiOverhang` from the icon's right-click menu adds inputs for overhang reinforcement. Enabling `Use Exclusion` slices without the parts that overlap exclusion bodies.
+
+This page covers the form with <strong>Use Exclusion</strong> enabled from the icon's right-click menu, which adds the <strong>Exclusion</strong> input and the <strong>Exclusion</strong> tab (<strong>Exclusion Mode</strong>, <strong>Exclusion Clearance</strong>). The overlap with the exclusion bodies drops out of the slices without any boolean difference modelling.
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Exclusion" }, { text: "Basic → Solid Shell", href: "/en/toolpath/solidshell/" }]} />
+
+## Component
+
+<ComponentShot src="/assets/images/solidshell-exclusion_main.png" alt="Solid Shell (Use Exclusion)" />
+
+## Inputs
+
+<ParamTable rows={d.inputs} lang="en" />
+
+## Settings (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## Outputs
+
+<ParamTable rows={d.outputs} lang="en" />
+
+## How to use
+
+<Steps>
+
+1. Connect the closed solid (Brep or Mesh) to **Model**. To place the seam with a curve, connect **Seams**.
+2. Connect the geometry to exclude (closed Brep or Mesh) to **Exclusion**, and in the **Exclusion** tab set how it is removed (**Exclusion Mode**: Subtract / Clip) and the clearance (**Exclusion Clearance**, mm).
+3. Align **Reference Plane** with the build plate (default WorldXY). To tilt targets around edges, connect **Edges**.
+4. In the **Slicing** tab, set the layer heights, **Tolerance** and the section method (**Section Proxy**).
+5. In the **Shell** tab, choose the **Shell Type** and bead width (**Layer Width**). For Contour, use **Setback**, **Outline Shells** and **Path Order**; for Zigzag, use **Shell Thickness** and the **Zigzag** and **Relief** tabs to shape the weave.
+6. Use the **Tilt** tab to tilt for overhangs or edges, and the **Seam** tab to adjust the start points (seam) and wiping.
+7. Connect the **Shell ToolPaths** output to [Deposition Builder](/en/toolpath/depositionbuilder/) or [WAAM Builder](/en/toolpath/waambuilder/), and, for infill, **Shell Profile** to the **Shell Profile** input of [Solid Fill](/en/toolpath/solidfill/).
+
+</Steps>
+
+## Notes
+
+<Aside type="tip">
+  For a large part, split the model into N parts with **Part Count** in the **Partition** tab and pick the part to slice (1–N) with **Part Number**, then export part by part.
+</Aside>
+
+<Aside type="note">
+  Setting **Shell Type** to Zigzag shows the **Zigzag** and **Relief** tabs and the **Phase Pattern** input on the component, and hides **Setback** and **Outline Shells**.
+</Aside>
+
+<Aside type="note">
+  Clip in **Exclusion Mode** works with Contour only. With **Shell Type** set to Zigzag it shows a warning and uses Subtract.
+</Aside>
+
+<Aside type="tip">
+  [Solid Fill](/en/toolpath/solidfill/) follows the exclusion through **Shell Profile**. To tilt the infill next to the exclusion face, use [Solid Fill (Use Exclusion)](/en/toolpath/solidfill-exclusion/).
+</Aside>
+
+## Related
+
+<RelatedLinks links={[
+  { title: "Solid Fill", description: "Infill based on the Shell Profile", href: "/en/toolpath/solidfill/" },
+  { title: "Deposition Builder", description: "Splits deposition paths into extrusion start, move, end and wipe", href: "/en/toolpath/depositionbuilder/" },
+  { title: "WAAM Builder", description: "Splits WAAM paths by layer kind", href: "/en/toolpath/waambuilder/" },
+  { title: "Solid Shell", description: "Shell paths of a closed solid (basic)", href: "/en/toolpath/solidshell/" },
+  { title: "Solid Fill (Use Exclusion)", description: "Solid Fill that tilts the infill next to the exclusion face", href: "/en/toolpath/solidfill-exclusion/" },
+  { title: "Solid Shell (Extra Option)", description: "Use AntiOverhang: adds Overhang Density / Max Angle inputs", href: "/en/toolpath/solidshell-option/" },
+]} />

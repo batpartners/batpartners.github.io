@@ -10,10 +10,13 @@ import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../../data/components/welddata.mjs";
+import ModeBadge from "../../../../components/doc/ModeBadge.astro";
 
-Defines the parameters of the active weld phase, while the arc is established. It specifies the welding speed, voltage, wire-feed conditions and other parameters applied along the seam. Right-click the component to choose the wire-feed unit, **WireFeed(m/min)** or **WireFeed(mm/s)**; this page is based on **WireFeed(m/min)**, the default.
+<ModeBadge mode="WireFeed(m/min)" lang="en" kind="mode" />
 
-<DocTags tags={[{ text: "DataType", tone: "accent" }]} />
+Defines the parameters of the active weld phase, while the arc is established. It specifies the welding speed, voltage, wire-feed conditions and other parameters applied along the seam. Right-click the component to choose the wire-feed unit, **WireFeed(m/min)** or **WireFeed(mm/s)**; this page describes **WireFeed(m/min)**, the default. To enter the wire feed in mm/s, use the [WireFeed(mm/s)](/en/datatype/welddata-mms/) mode.
+
+<DocTags tags={[{ text: "DataType", tone: "accent" }, { text: "WireFeed(m/min) mode" }, { text: "WireFeed(mm/s) mode → WeldData", href: "/en/datatype/welddata-mms/" }]} />
 
 ## Component
 
@@ -45,7 +48,7 @@ Defines the parameters of the active weld phase, while the arc is established. I
 
 1. Connect the weld program number (schedule) and weld mode to **Weld Sched**. If needed, connect the wirefeed1 weighting to **Weight**, and for weaving connect a [WeaveData](/en/datatype/weavedata/) to **WeaveData**.
 2. Type the variable name in **Name** (WeldData tab).
-3. Set **Voltage**, **WireFeed(m/min)**, **Control** and **Current** in the **Weld ArcData** tab, and **Weld Speed(mm/s)** in the **Weld Param** tab. To enter the wire feed in mm/s, pick **WireFeed(mm/s)** from the right-click menu.
+3. Set **Voltage**, **WireFeed(m/min)**, **Control** and **Current** in the **Weld ArcData** tab, and **Weld Speed(mm/s)** in the **Weld Param** tab. To enter the wire feed in mm/s, use the [WireFeed(mm/s)](/en/datatype/welddata-mms/) mode.
 4. Connect the **WeldData** output to the **WeldData** input of [ArcMove](/en/instruction/arcmove/).
 
 </Steps>
@@ -53,6 +56,7 @@ Defines the parameters of the active weld phase, while the arc is established. I
 ## Related
 
 <RelatedLinks links={[
+  { title: "WeldData (WireFeed mm/s)", description: "Mode with the wire feed in mm/s", href: "/en/datatype/welddata-mms/" },
   { title: "SeamData", description: "Seam start and end data", href: "/en/datatype/seamdata/" },
   { title: "WeaveData", description: "Weaving motion", href: "/en/datatype/weavedata/" },
   { title: "ArcMove", description: "Arc welding move", href: "/en/instruction/arcmove/" },

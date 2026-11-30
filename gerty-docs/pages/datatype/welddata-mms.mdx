@@ -1,0 +1,63 @@
+---
+title: "WeldData"
+description: "아크가 안정적으로 유지되는 실제 용접 구간의 파라미터(용접 속도, 전압, 와이어 송급 등)를 정의하는 컴포넌트이다."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../data/components/welddata-mms.mjs";
+import ModeBadge from "../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="WireFeed(mm/s)" lang="ko" kind="mode" />
+
+아크가 안정적으로 유지되는 실제 용접 구간의 파라미터를 정의하는 컴포넌트이다. 심(Seam)을 따라 적용되는 용접 속도, 전압, 와이어 송급 조건 등을 지정한다. 컴포넌트를 우클릭해 와이어 송급 속도의 단위를 **WireFeed(m/min)** 과 **WireFeed(mm/s)** 중에서 고를 수 있으며, 이 페이지는 우클릭 메뉴에서 **WireFeed(mm/s)** 를 고른 경우를 설명한다. 이 모드에서는 **Weld ArcData** 탭의 와이어 송급 속도를 mm/s 단위(**WireFeed(mm/s)**)로 정한다. m/min 단위로 넣으려면 [WireFeed(m/min)](/datatype/welddata/) 모드를 쓴다.
+
+<DocTags tags={[{ text: "DataType", tone: "accent" }, { text: "WireFeed(mm/s) 모드" }, { text: "WireFeed(m/min) 모드 → WeldData", href: "/datatype/welddata/" }]} />
+
+## 컴포넌트
+
+<ComponentShot src="/assets/images/welddata-mms_main.png" alt="WeldData (WireFeed mm/s)" />
+
+## 입력
+
+<ParamTable rows={d.inputs} lang="ko" />
+
+## 설정 (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## 출력
+
+<ParamTable rows={d.outputs} lang="ko" />
+
+## 사용 순서
+
+<Steps>
+
+1. **Weld Sched** 에 용접 프로그램 번호(스케줄)와 용접 모드를 연결한다. 필요하면 **Weight** 에 wirefeed1 가중치를, 위빙이 필요하면 **WeaveData** 에 [WeaveData](/datatype/weavedata/) 를 연결한다.
+2. **WeldData** 탭의 **Name** 에 변수명을 쓴다.
+3. **Weld ArcData** 탭에서 **Voltage**·**WireFeed(mm/s)**·**Control**·**Current** 를, **Weld Param** 탭에서 **Weld Speed(mm/s)** 를 정한다.
+4. **WeldData** 출력을 [ArcMove](/instruction/arcmove/) 의 **WeldData** 입력에 연결한다.
+
+</Steps>
+
+## 관련 항목
+
+<RelatedLinks links={[
+  { title: "WeldData (WireFeed m/min)", description: "와이어 송급 속도를 m/min 으로 넣는 기본 모드", href: "/datatype/welddata/" },
+  { title: "SeamData", description: "용접 시작·종료 데이터", href: "/datatype/seamdata/" },
+  { title: "WeaveData", description: "위빙 모션", href: "/datatype/weavedata/" },
+  { title: "ArcMove", description: "용접 이동 명령", href: "/instruction/arcmove/" },
+]} />

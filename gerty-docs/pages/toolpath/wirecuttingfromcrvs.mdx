@@ -58,12 +58,13 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 ## 주의 사항
 
 <Aside type="note">
-  우클릭 메뉴의 **Use Variable Parameters** 를 켜면 **Parameter** 입력이 추가되고 **Cutting** 탭의 **Parameter** 슬라이더는 숨겨집니다. 이 입력에는 0.0–1.0 숫자 리스트(절단 진행 방향으로 고르게 놓이는 샘플이며, 사이는 선형 보간합니다) 또는 가이드 커브(Span 마다 커브에 가장 가까운 점이 원점이 됩니다)를 연결합니다. 이 옵션은 별도 페이지가 없습니다.
+  우클릭 메뉴의 **Use Variable Parameters** 를 켜면 **Parameter** 입력이 추가되고 **Cutting** 탭의 **Parameter** 슬라이더는 숨겨집니다. 이 입력에는 0.0–1.0 숫자 리스트(절단 진행 방향으로 고르게 놓이는 샘플이며, 사이는 선형 보간합니다) 또는 가이드 커브(Span 마다 커브에 가장 가까운 점이 원점이 됩니다)를 연결합니다. 자세한 내용은 [WireCutting (Use Variable Parameters)](/toolpath/wirecutting-variable/) 에서 다룹니다.
 </Aside>
 
 ## 관련 항목
 
 <RelatedLinks links={[
+  { title: "WireCutting (Use Variable Parameters)", description: "원점 위치를 Parameter 입력으로 정하는 형태", href: "/toolpath/wirecutting-variable/" },
   { title: "WireCutting (From Surface)", description: "같은 컴포넌트의 From Surface 모드, 룰드 서피스로 열선 절단", href: "/toolpath/wirecuttingfromsrf/" },
   { title: "RobTarget", description: "타겟 평면을 로봇 타겟으로 변환", href: "/datatype/robtarget/" },
 ]} />

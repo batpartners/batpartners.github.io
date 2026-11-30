@@ -1,0 +1,77 @@
+---
+title: "Solid Fill"
+description: "Shell Profile 을 기준으로 외곽 내부를 Linear 또는 Concentric 패턴으로 채우는 적층 툴패스 컴포넌트이다."
+---
+
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import ParamTable from "../../../components/doc/ParamTable.astro";
+import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
+import ComponentShot from "../../../components/doc/ComponentShot.astro";
+import DocTags from "../../../components/doc/DocTags.astro";
+import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
+import * as d from "../../../data/components/solidfill-exclusion.mjs";
+import ModeBadge from "../../../components/doc/ModeBadge.astro";
+
+<ModeBadge mode="Use Exclusion" lang="ko" kind="option" />
+
+Shell Profile 을 기준으로 외곽(Shell) 내부를 Linear(평행선) 또는 Concentric(동심 링) 패턴으로 채우는 적층 툴패스 컴포넌트이다. 패턴 각도와 위상, 상·하단 솔리드 레이어 수, 채움 밀도와 간격, 벽 근처 틸팅, 와이핑과 Seam 배치를 설정할 수 있다. 아이콘 우클릭 메뉴에서 `Use Exclusion` 을 켜면 제외면 옆 채움을 기울이는 입력과 설정이 추가된다.
+
+이 페이지는 아이콘 우클릭 메뉴에서 <strong>Use Exclusion</strong> 을 켠 형태를 설명한다. 이 형태에는 제외면의 법선을 읽을 <strong>Exclusion</strong> 입력이 추가되고, <strong>Tilt</strong> 탭에 제외면 옆 채움을 기울이는 <strong>Excl Relative</strong>, <strong>Excl Tilt(°)</strong> 가 나타난다. 채움에서 빠지는 제외 영역은 [Solid Shell (Use Exclusion)](/toolpath/solidshell-exclusion/) 이 만든 <strong>Shell Profile</strong> 을 따른다.
+
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Exclusion" }, { text: "기본 → Solid Fill", href: "/toolpath/solidfill/" }]} />
+
+## 컴포넌트
+
+<ComponentShot src="/assets/images/solidfill-exclusion_main.png" alt="Solid Fill (Use Exclusion)" />
+
+## 입력
+
+<ParamTable rows={d.inputs} lang="ko" />
+
+## 설정 (GERTY UI)
+
+{d.groups.map((g) => (
+  <Tabs>
+    {g.map((t) => (
+      <TabItem label={t.label}>
+        <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
+      </TabItem>
+    ))}
+  </Tabs>
+))}
+
+## 출력
+
+<ParamTable rows={d.outputs} lang="ko" />
+
+## 사용 순서
+
+<Steps>
+
+1. **Shell Profile** 에 [Solid Shell (Use Exclusion)](/toolpath/solidshell-exclusion/) 의 **Shell Profile** 출력을 연결한다. 벽 근처 채움을 기울이려면 슬라이싱한 형상을 **Model** 에, 제외면 옆 채움을 매끈하게 기울이려면 Solid Shell 의 **Exclusion** 에 연결한 것과 같은 객체를 **Exclusion** 에 연결한다.
+2. **Pattern** 탭에서 **Pattern** 을 고른다. Linear 는 **Type**, **Rotation(°)**, **Phase Shift** 등으로 선 패턴을 정하고(Type 이 Custom 이면 **Pattern Angles** 입력 사용), Concentric 은 **Path Order** 로 링 순서를 정한다.
+3. **Infill** 탭에서 상·하단 솔리드 레이어 수(**Top Layers**, **Bottom Layers**), 외곽·스킨과의 간격(**Fill Gap**), 내부 채움 밀도(**Infill Density**)를 정한다.
+4. 필요하면 **Tilt** 탭에서 제외면 옆 기울기(**Excl Relative**, **Excl Tilt(°)**)와 **Wall Tilt Weight**, **Tilt Ramp** 를, **Seam** 탭에서 **Wipe Dist** 와 (Concentric 일 때) Seam 배치를 조정한다.
+5. **Infill ToolPaths** 출력을 [Deposition Builder](/toolpath/depositionbuilder/) 또는 [WAAM Builder](/toolpath/waambuilder/) 에 연결한다.
+
+</Steps>
+
+## 주의 사항
+
+<Aside type="note">
+  **Pattern** 을 Concentric 으로 바꾸면 **Type**, **Rotation(°)**, **Phase Shift**, **Alt Connect**, **Raster** 가 숨겨지고, **Path Order** 와 **Seam** 탭의 Seam 배치 설정(**Seam**, **Seam Spread**, **Ring Spread**, **Seam Offset**)이 나타납니다.
+</Aside>
+
+<Aside type="note">
+  **Excl Relative** 를 켜면(Relative) **Excl Tilt(°)** 대신 **Excl Tilt Weight** 가 나타나, Z축과 제외면 법선 사이 각도에 이 값을 곱한 만큼 기울입니다.
+</Aside>
+
+## 관련 항목
+
+<RelatedLinks links={[
+  { title: "Solid Fill", description: "Use Exclusion 을 끈 기본 형태", href: "/toolpath/solidfill/" },
+  { title: "Solid Shell (Use Exclusion)", description: "제외체와 겹치는 부분을 빼고 슬라이싱", href: "/toolpath/solidshell-exclusion/" },
+  { title: "Solid Shell", description: "닫힌 솔리드의 외곽 적층 경로", href: "/toolpath/solidshell/" },
+  { title: "Deposition Builder", description: "적층 경로를 압출 시작·이동·종료·와이프로 분리", href: "/toolpath/depositionbuilder/" },
+  { title: "WAAM Builder", description: "WAAM 적층 경로를 레이어 종류별로 분리", href: "/toolpath/waambuilder/" },
+]} />
