@@ -65,13 +65,14 @@ header.header {
   width: auto;
 }
 
-/* ---------- Sidebar hidden by the header button (src/components/SiteTitle.astro), wide screens only ---------- */
+/* ---------- Sidebar hidden by the button at its top-right (src/components/SidebarToggle.astro), wide screens only ---------- */
 @media (min-width: 50rem) {
   :root[data-has-sidebar][data-sidebar-collapsed] {
     --sl-content-inline-start: 0rem;
   }
+  /* moved by its offset, not a transform, so the fixed toggle button inside it stays put on the window */
   :root[data-sidebar-collapsed] .sidebar-pane {
-    transform: translateX(-100%);
+    inset-inline-start: calc(-1 * var(--sl-sidebar-width));
     visibility: hidden;
   }
   /* The page column is centred on the screen and grows with it (up to 80rem) instead of the fixed 48rem. */
@@ -81,11 +82,18 @@ header.header {
   }
   /* Slides only right after a click (data-sidebar-anim), never when a page loads. */
   :root[data-sidebar-anim] .sidebar-pane {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+    transition: inset-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
   }
   :root[data-sidebar-anim] :is(.main-frame, mobile-starlight-toc nav, .main-pane, .right-sidebar-container) {
     transition: padding-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1), inset-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1),
       width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+/* Under 72rem the "On this page" bar runs across the top; with the sidebar hidden, the toggle button sits at its left
+   end, so the bar's content starts after it. */
+@media (min-width: 50rem) and (max-width: 71.99rem) {
+  :root[data-sidebar-collapsed] mobile-starlight-toc nav .toggle {
+    margin-inline-start: 2.75rem;
   }
 }
 /* With the table of contents on the right (72rem up): Starlight sizes that column from the page width, so without

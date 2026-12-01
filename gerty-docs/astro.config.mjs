@@ -23,7 +23,7 @@ export default defineConfig({
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
         { tag: "script", attrs: { src: "/zoom.js", defer: true } },
-        // Sidebar hidden by the header button (src/components/SiteTitle.astro): set before the first paint.
+        // Sidebar hidden by its toggle button (src/components/SidebarToggle.astro): set before the first paint.
         {
           tag: "script",
           content:
@@ -43,7 +43,6 @@ export default defineConfig({
       components: {
         SocialIcons: "./src/components/HeaderLinks.astro",
         Sidebar: "./src/components/Sidebar.astro",
-        SiteTitle: "./src/components/SiteTitle.astro",
         // Light is the default theme (Starlight: auto); "auto" and "dark" stay selectable.
         ThemeProvider: "./src/components/ThemeProvider.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
