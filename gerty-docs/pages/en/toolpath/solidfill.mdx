@@ -12,9 +12,9 @@ import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../../data/components/solidfill.mjs";
 
-This is a deposition toolpath component that fills the inside of the shell with a Linear (parallel-line) or Concentric (offset-ring) pattern, based on the Shell Profile. You can set the pattern angles and phase, the number of top and bottom solid layers, the infill density and gaps, tilting near walls, and wiping and seam placement. Enabling `Use Exclusion` from the icon's right-click menu adds an input and settings that tilt the infill next to the exclusion face ([Solid Fill (Use Exclusion)](/en/toolpath/solidfill-exclusion/)).
+This is a deposition toolpath component that fills the inside of the shell with a Linear (parallel-line) or Concentric (offset-ring) pattern, based on the Shell Profile. You can set the pattern angles and phase, the number of top and bottom solid layers, the infill density and gaps, tilting near walls, and wiping and seam placement.
 
-<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Use Exclusion → Exclusion", href: "/en/toolpath/solidfill-exclusion/" }]} />
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }]} />
 
 ## Component
 
@@ -62,7 +62,6 @@ This is a deposition toolpath component that fills the inside of the shell with 
 ## Related
 
 <RelatedLinks links={[
-  { title: "Solid Fill (Use Exclusion)", description: "Form that tilts the infill next to the exclusion face", href: "/en/toolpath/solidfill-exclusion/" },
   { title: "Solid Shell", description: "Shell paths of a closed solid", href: "/en/toolpath/solidshell/" },
   { title: "Deposition Builder", description: "Splits deposition paths into extrusion start, move, end and wipe", href: "/en/toolpath/depositionbuilder/" },
   { title: "WAAM Builder", description: "Splits WAAM paths by layer kind", href: "/en/toolpath/waambuilder/" },

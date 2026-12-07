@@ -6,7 +6,6 @@ description: "정의된 로봇 모션으로부터 RAPID 프로그램을 생성�
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../components/doc/SettingsPanel.astro";
-import Reveals from "../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
@@ -17,7 +16,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 
 정의된 로봇 모션으로부터 RAPID 프로그램을 생성하고, 네트워크에 연결된 ABB 컨트롤러로 전송·업로드하는 컴포넌트이다.
 
-이 페이지는 컴포넌트를 우클릭하여 <strong>[Multi-Task (Option 623-1)]</strong> 를 선택했을 때를 설명한다. 컨트롤러에 RobotWare Multitasking 옵션(623-1)이 필요하다. <strong>Enable Socket</strong> 을 켜면 소켓 통신용 모듈을 포함해 내보내며, <strong>Socket Settings</strong> 탭에서 컨트롤러의 IP 주소와 포트를 정한다.
+이 페이지는 컴포넌트를 우클릭하여 <strong>[Multi-Task (Option 623-1)]</strong> 를 선택했을 때를 설명한다. 컨트롤러에 RobotWare Multitasking 옵션(623-1)이 필요하다.
 
 <DocTags tags={[{ text: "Core", tone: "accent" }, { text: "Multi Task" }, { text: "Single Task → Code Solver", href: "/core/code-solver/" }]} />
 
@@ -31,30 +30,24 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 
 ## 설정 (GERTY UI)
 
-{d.groups.map((g) => (<>
+{d.groups.map((g) => (
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
         <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
-        <Reveals nodes={d.reveals} group={[t]} groups={d.groups} lang="ko" />
       </TabItem>
     ))}
   </Tabs>
-</>))}
-
-## 출력
-
-<ParamTable rows={d.outputs} lang="ko" />
+))}
 
 ## 사용 순서
 
 <Steps>
 
 1. **GERTY Code** 에 [GERTY Core](/core/gerty-core/) 의 **GERTY Code** 출력을 연결한다. 컨트롤러에 바로 올리려면 **ABB Controller** 에 [Scan ABB Controller](/controller-utils/scanabbcontroller/) 출력을 연결한다.
-2. **Program Settings** 탭에서 **Program Folder** 와 **Program Name** 을 정한다. 소켓 통신을 쓰려면 **Enable Socket** 을 켜고, 새로 나타나는 **Socket Settings** 탭에서 **IP Address** (실제 로봇 192.168.125.1 / RobotStudio 127.0.0.1)와 **Port** 를 정한다.
+2. **Program Settings** 탭에서 **Program Folder** 와 **Program Name** 을 정한다.
 3. **Export** 탭에서 **Export** 를 눌러 RAPID 코드를 생성한다. **Auto Load** 를 켜 두면 생성 후 연결된 컨트롤러에 자동으로 로드한다. 결과는 **Export Log** 에 표시된다.
 4. **Open in Editor** 로 생성된 코드를 열어 확인한다.
-5. **SocketBundle** 출력(소켓 클라이언트와 인스트럭션 패킷 리스트)을 [Socket Sender](/controller-utils/socketsender/) 의 **SocketBundle** 입력에 연결한다.
 
 </Steps>
 
@@ -74,5 +67,5 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
   { title: "GERTY Core", description: "로봇 동작 계산", href: "/core/gerty-core/" },
   { title: "Display Solver", description: "뷰포트 시뮬레이션", href: "/core/display-solver/" },
   { title: "Analysis Deconstructor", description: "축 각도와 오류 로그", href: "/core/analysis/" },
-  { title: "Socket Sender", description: "SocketBundle 전송", href: "/controller-utils/socketsender/" },
+  { title: "Code Solver", description: "Single-Task (Standard) 모드", href: "/core/code-solver/" },
 ]} />

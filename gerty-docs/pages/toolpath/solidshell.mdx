@@ -12,9 +12,9 @@ import DocTags from "../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
 import * as d from "../../../data/components/solidshell.mjs";
 
-닫힌 솔리드 형상(Brep 또는 Mesh)에서 외곽(Shell) 적층 툴패스를 생성하는 컴포넌트이다. 레이어 높이와 비드 폭, 외곽 경로 방식(Contour 또는 Zigzag 위빙), 타겟 평면의 틸팅, Seam(시작점)과 와이핑을 설정할 수 있으며, 형상이 큰 경우 파트로 나누어 작업 데이터를 내보낼 수 있다. 아이콘 우클릭 메뉴에서 `Use AntiOverhang` 을 켜면 오버행 보강용 입력이 추가된다. `Use Exclusion` 을 켜면 제외체와 겹치는 부분을 빼고 슬라이싱한다([Solid Shell (Use Exclusion)](/toolpath/solidshell-exclusion/)).
+닫힌 솔리드 형상(Brep 또는 Mesh)에서 외곽(Shell) 적층 툴패스를 생성하는 컴포넌트이다. 레이어 높이와 비드 폭, 외곽 경로 방식(Contour 또는 Zigzag 위빙), 타겟 평면의 틸팅, Seam(시작점)과 와이핑을 설정할 수 있으며, 형상이 큰 경우 파트로 나누어 작업 데이터를 내보낼 수 있다. 아이콘 우클릭 메뉴에서 `Use AntiOverhang` 을 켜면 오버행 보강용 입력이 추가된다.
 
-<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Use AntiOverhang → AntiOverhang", href: "/toolpath/solidshell-option/" }, { text: "Use Exclusion → Exclusion", href: "/toolpath/solidshell-exclusion/" }]} />
+<DocTags tags={[{ text: "ToolPath", tone: "accent" }, { text: "Use AntiOverhang → AntiOverhang", href: "/toolpath/solidshell-option/" }]} />
 
 ## 컴포넌트
 
@@ -48,7 +48,7 @@ import * as d from "../../../data/components/solidshell.mjs";
 1. **Model** 에 닫힌 솔리드 형상(Brep 또는 Mesh)을 연결한다. Seam 위치를 커브로 정하려면 **Seams** 를 연결한다.
 2. **Reference Plane** 은 빌드 플레이트 방향에 맞춘다(기본값 WorldXY). 엣지 주변 타겟을 기울이려면 **Edges** 를 연결한다.
 3. **Slicing** 탭에서 레이어 높이·첫 레이어 높이, **Tolerance**, 단면 계산 방식(**Section Proxy**)을 정한다.
-4. **Shell** 탭에서 **Shell Type** 과 비드 폭(**Layer Width**)을 정한다. Contour 는 **Setback**, **Outline Shells**, **Path Order** 로, Zigzag 는 **Shell Thickness** 와 **Zigzag** · **Relief** 탭으로 위빙 패턴을 조정한다.
+4. **Shell** 탭에서 **Shell Type** 과 비드 폭(**Layer Width**)을 정한다. Contour 는 **Setback**, **Outline Shells**, **Path Order** 로, Zigzag 는 **Shell Thickness** 와 **Zigzag** 탭으로 위빙 패턴을 조정한다.
 5. 오버행이나 엣지에 맞춰 기울여야 하면 **Tilt** 탭을, 시작점(Seam)과 와이핑을 조정하려면 **Seam** 탭을 쓴다.
 6. **Shell ToolPaths** 출력을 [Deposition Builder](/toolpath/depositionbuilder/) 또는 [WAAM Builder](/toolpath/waambuilder/) 에, 내부를 채우려면 **Shell Profile** 을 [Solid Fill](/toolpath/solidfill/) 의 **Shell Profile** 입력에 연결한다.
 
@@ -61,13 +61,12 @@ import * as d from "../../../data/components/solidshell.mjs";
 </Aside>
 
 <Aside type="note">
-  **Shell Type** 을 Zigzag 로 바꾸면 **Zigzag** · **Relief** 탭과 컴포넌트의 **Phase Pattern** 입력이 나타나고, **Setback** 과 **Outline Shells** 는 숨겨집니다.
+  **Shell Type** 을 Zigzag 로 바꾸면 **Zigzag** 탭이 나타나고, **Setback** 과 **Outline Shells** 는 숨겨집니다.
 </Aside>
 
 ## 관련 항목
 
 <RelatedLinks links={[
-  { title: "Solid Shell (Use Exclusion)", description: "제외체와 겹치는 부분을 빼고 슬라이싱", href: "/toolpath/solidshell-exclusion/" },
   { title: "Solid Fill", description: "Shell Profile 을 기준으로 내부 채움", href: "/toolpath/solidfill/" },
   { title: "Deposition Builder", description: "적층 경로를 압출 시작·이동·종료·와이프로 분리", href: "/toolpath/depositionbuilder/" },
   { title: "WAAM Builder", description: "WAAM 적층 경로를 레이어 종류별로 분리", href: "/toolpath/waambuilder/" },

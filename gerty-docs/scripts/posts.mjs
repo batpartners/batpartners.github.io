@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
-import { slugFromFile } from "./slug.mjs";
+import { REMOVED, slugFromFile } from "./slug.mjs";
 
 /**
  * The Jekyll repo to read: DOCS_SRC if set; else the folder above this project when it lives inside the repo
@@ -132,7 +132,9 @@ function applySourceFixes(posts) {
   return posts;
 }
 
-/** All posts, Korean first: { file, locale, fm, key, keyLocale, slug, body }. */
-export function loadPosts(src) {
-  return applySourceFixes([...readPosts(path.join(src, "_posts"), "ko"), ...readPosts(path.join(src, "en/_posts"), "en")]);
+/** All posts, Korean first: { file, locale, fm, key, keyLocale, slug, body }. Posts in slug.mjs REMOVED are left
+ *  out (with `removed: true`, they are only returned to make redirects for their old addresses). */
+export function loadPosts(src, { removed = false } = {}) {
+  const all = applySourceFixes([...readPosts(path.join(src, "_posts"), "ko"), ...readPosts(path.join(src, "en/_posts"), "en")]);
+  return all.filter((p) => Boolean(REMOVED[p.slug]) === removed);
 }

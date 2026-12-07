@@ -35,7 +35,7 @@ import { toMdast } from "hast-util-to-mdast";
 import remarkMdx from "remark-mdx";
 import remarkStringify from "remark-stringify";
 import { docsSource, loadPosts, parseOld } from "./posts.mjs";
-import { MERGED, MOVED } from "./slug.mjs";
+import { MERGED, MOVED, REMOVED } from "./slug.mjs";
 import { HOMEPAGE } from "../src/homepage.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -58,6 +58,9 @@ const warn = (msg) => warnings.push(msg);
 // 1. Read posts and build the old -> new URL map
 // ---------------------------------------------------------------------------------------------------------------
 const posts = loadPosts(SRC);
+/** Posts left out of the docs (slug.mjs REMOVED): only their old addresses are kept, as redirects. */
+const removedPosts = loadPosts(SRC, { removed: true });
+const removedKeys = new Set(removedPosts.map((p) => p.key.toLowerCase()));
 // Old path (without /en) -> new slug. Korean permalinks first; English ones only add keys Korean does not have.
 const slugByKey = new Map();
 for (const p of [...posts.filter((x) => x.locale === "ko"), ...posts.filter((x) => x.locale === "en")]) {
@@ -579,8 +582,6 @@ const MODE_GROUPS = [
 const VERSION_PAGES = {
   "datatype/seamdata": { own: "WireFeed (m/min)", add: [["datatype/seamdata-mms", "WireFeed (mm/s)"]] },
   "datatype/welddata": { own: "WireFeed (m/min)", add: [["datatype/welddata-mms", "WireFeed (mm/s)"]] },
-  "toolpath/solidfill": { own: "Basic", add: [["toolpath/solidfill-exclusion", "Exclusion"]] },
-  "toolpath/solidshell": { add: [["toolpath/solidshell-exclusion", "Exclusion"]] },
   "utils/repathtree": { own: "Sequential", add: [["utils/repathtree-odd", "Odd Numbered"], ["utils/repathtree-even", "Even Numbered"]] },
 };
 /** Label of a group's own page when it is listed as the group's first entry (the group title shows the group name). */
@@ -603,6 +604,7 @@ function buildSidebar() {
   const used = new Set();
   const toItem = (n) => {
     const { key } = parseOld(n.url);
+    if (removedKeys.has(key.toLowerCase())) return null; // a post left out of the docs (slug.mjs REMOVED)
     let slug = findSlug(key);
     if (!slug) {
       // The old sidebar has a few dead URLs; match the page by its title instead and keep a redirect for the dead URL.
@@ -808,6 +810,12 @@ function writeRedirects() {
   for (const [key, slug] of deadNavKeys) {
     add(key, `/${slug}/`);
     add("/en" + key, `/en/${slug}/`);
+  }
+  // Posts left out of the docs: their old addresses and their former page lead to REMOVED's target.
+  for (const p of removedPosts) {
+    const to = REMOVED[p.slug];
+    add(p.locale === "ko" ? p.key : "/en" + p.key, p.locale === "ko" ? `/${to}/` : `/en/${to}/`);
+    add(p.locale === "ko" ? `/${p.slug}/` : `/en/${p.slug}/`, p.locale === "ko" ? `/${to}/` : `/en/${to}/`);
   }
   // Pages of these docs that were merged into another page.
   for (const [from, to] of Object.entries(MOVED)) {

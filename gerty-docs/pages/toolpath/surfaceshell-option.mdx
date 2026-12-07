@@ -54,7 +54,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 2. **Reference Plane** 은 빌드 플레이트 방향에 맞춘다(기본값 WorldXY). 엣지 주변 타겟을 기울이려면 **Edges** 를 연결한다.
 3. 오버행 보강 정도를 정하려면 **Overhang Density** 에 밀도 곡선(Graph Mapper 출력)을, 필요하면 **Max Angle** 을 연결한다(기본값 90°).
 4. **Slicing** 탭에서 레이어 높이·첫 레이어 높이, **Tolerance**, 단면 계산 방식(**Section Proxy**)을 정한다.
-5. **Shell** 탭에서 **Shell Type** 과 비드 폭(**Layer Width**)을 정한다. Contour 는 **Outline Shells**, **End Fillet Type**, **Path Order** 로, Zigzag 는 **Shell Thickness** 와 **Zigzag** · **Relief** 탭으로 위빙 패턴을 조정한다.
+5. **Shell** 탭에서 **Shell Type** 과 비드 폭(**Layer Width**)을 정한다. Contour 는 **Outline Shells**, **End Fillet Type**, **Path Order** 로, Zigzag 는 **Shell Thickness** 와 **Zigzag** 탭으로 위빙 패턴을 조정한다.
 6. 오버행이나 엣지에 맞춰 기울여야 하면 **Tilt** 탭을, 시작점(Seam)과 와이핑을 조정하려면 **Seam** 탭을 쓴다.
 7. **Shell ToolPaths** 출력을 [Deposition Builder](/toolpath/depositionbuilder/) 또는 [WAAM Builder](/toolpath/waambuilder/) 에 연결한다.
 
@@ -67,7 +67,7 @@ import ModeBadge from "../../../components/doc/ModeBadge.astro";
 </Aside>
 
 <Aside type="note">
-  **Shell Type** 을 Zigzag 로 바꾸면 **Zigzag** · **Relief** 탭과 컴포넌트의 **Phase Pattern** 입력이 나타나고, **End Fillet Type** 과 **Outline Shells** 는 숨겨집니다.
+  **Shell Type** 을 Zigzag 로 바꾸면 **Zigzag** 탭이 나타나고, **End Fillet Type** 과 **Outline Shells** 는 숨겨집니다.
 </Aside>
 
 ## 관련 항목

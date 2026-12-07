@@ -36,6 +36,14 @@ export const MOVED = {
   "toolpath/flybycustom": "toolpath/flybybranch",
   "toolpath/uv-finishing": "toolpath/parallelfinishing",
   "toolpath/solidoffsetfill": "toolpath/solidfill",
+  // 2026-12-07: the docs follow the general (User) license. These pages covered Mastership-only features.
+  "toolpath/solidshell-exclusion": "toolpath/solidshell",
+  "toolpath/solidfill-exclusion": "toolpath/solidfill",
+};
+/** Posts left out of the docs (2026-12-07: not on the general license's Grasshopper ribbon) -> the page their old
+ *  addresses lead to. The post files stay in the source repo. */
+export const REMOVED = {
+  "controller-utils/socketsender": "controller-utils/scanabbcontroller",
 };
 
 /** "2026-07-11-Instruction-Move.md" -> "instruction/move" */

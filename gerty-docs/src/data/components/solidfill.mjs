@@ -40,7 +40,7 @@ export const groups = [
         {
           "name": "Phase Shift",
           "type": "Number",
-          "ko": "같은 각도가 다시 오는 레이어마다 채움 선을 선 간격의 이 비율만큼 옆으로 민다 (0~1). 0.5 는 아래 레이어 선 사이의 한가운데, 0 은 이동 없음이다. Phase Pattern 입력을 연결하면 무시된다. 기본값은 0. <strong>Pattern</strong> 이 Concentric 이면 숨겨진다.",
+          "ko": "같은 각도가 다시 오는 레이어마다 채움 선을 선 간격의 이 비율만큼 옆으로 민다 (0~1). 0.5 는 아래 레이어 선 사이의 한가운데, 0 은 이동 없음이다. 기본값은 0. <strong>Pattern</strong> 이 Concentric 이면 숨겨진다.",
           "en": "Shifts the fill lines sideways by this fraction of the line spacing each time the same angle recurs (0–1). 0.5 = midway between the lines below. 0 = no shift.",
           "y": [
             57.6,
@@ -124,8 +124,8 @@ export const groups = [
         {
           "name": "Wall Tilt Weight",
           "type": "Number",
-          "ko": "모델 벽의 기울기(오버행)를 따라 벽 근처 채움 타겟을 기울이는 비율 (0~1)이며, 셸 틸팅과 같은 기준이다. 수직 벽에서는 기울지 않으며, 0 이면 끈다. Model 입력이 필요하고, Tilt Ramp 거리에서 0 까지 선형으로 줄어든다. Use Exclusion 의 Subtract 모드에서는 제외체의 옆면도 벽으로 본다. 기본값은 0.",
-          "en": "Fraction (0–1) to tilt infill targets near the model wall along its slope (same basis as shell tilting); vertical walls give 0, 0 = off. Needs the Model input. With Exclusion in Subtract mode the exclusion side faces count as walls too (Clip faces are handled by Excl Tilt). Fades to 0 at the Tilt Ramp distance.",
+          "ko": "모델 벽의 기울기(오버행)를 따라 벽 근처 채움 타겟을 기울이는 비율 (0~1)이며, 셸 틸팅과 같은 기준이다. 수직 벽에서는 기울지 않으며, 0 이면 끈다. Model 입력이 필요하고, Tilt Ramp 거리에서 0 까지 선형으로 줄어든다. 기본값은 0.",
+          "en": "Fraction (0–1) to tilt infill targets near the model wall along its slope (same basis as shell tilting); vertical walls give 0, 0 = off. Needs the Model input. Fades to 0 at the Tilt Ramp distance.",
           "y": [
             39.3,
             22.2
@@ -134,8 +134,8 @@ export const groups = [
         {
           "name": "Tilt Ramp",
           "type": "Number",
-          "ko": "틸팅이 미치는 거리 (mm)이며, 셸의 Edge Tilt Ramp 와 같은 뜻이다. 벽(또는 제외면)에서 이 거리까지 기울기가 0 으로 줄고, 그 경계에 타겟이 추가된다. 0 이면 타겟을 추가하지 않고 벽에 붙은 기존 타겟만 전량 기울인다. 기본값은 10.",
-          "en": "Reach (mm) of tilting, same meaning as the shell Edge Tilt Ramp — the tilt fades to 0 at this distance from the exclusion face / wall, with a target added at that boundary. 0 = no ramp: no targets added, only existing targets touching the face / wall get the full tilt.",
+          "ko": "틸팅이 미치는 거리 (mm)이며, 셸의 Edge Tilt Ramp 와 같은 뜻이다. 벽에서 이 거리까지 기울기가 0 으로 줄고, 그 경계에 타겟이 추가된다. 0 이면 타겟을 추가하지 않고 벽에 붙은 기존 타겟만 전량 기울인다. 기본값은 10.",
+          "en": "Reach (mm) of tilting, same meaning as the shell Edge Tilt Ramp — the tilt fades to 0 at this distance from the wall, with a target added at that boundary. 0 = no ramp: no targets added, only existing targets touching the wall get the full tilt.",
           "y": [
             67.4,
             22.2
@@ -177,13 +177,6 @@ export const inputs = [
     "en": "Angle list (°) cycled per layer when Pattern is Linear and Type is Custom. Rotation is added. Empty = 0°."
   },
   {
-    "name": "Phase Pattern",
-    "type": "Number",
-    "optional": true,
-    "ko": "레이어별 채움 패턴 위상 리스트 (0~1)이다. 항목 하나가 레이어 하나에 대응하며, 리스트가 끝나면 처음부터 순환한다. 0.5 는 선 간격의 반 칸 이동, 1 은 연결 쪽 반전이다. 연결하면 Phase Shift 설정은 무시된다.",
-    "en": "Per-layer phase list (0–1, one item per layer, cycled). 0.5 = half-spacing shift, 1 = connection side flipped. When connected, the Phase Shift slider is ignored."
-  },
-  {
     "name": "Model",
     "type": "Geometry",
     "optional": true,
@@ -220,8 +213,7 @@ export const reveals = [
     "from": "Linear",
     "by": "dropdown",
     "inputsRemoved": [
-      "Pattern Angles",
-      "Phase Pattern"
+      "Pattern Angles"
     ],
     "hidden": [
       "Type",

@@ -6,7 +6,6 @@ description: "A component that generates a RAPID program from the defined robot 
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 import ParamTable from "../../../../components/doc/ParamTable.astro";
 import SettingsPanel from "../../../../components/doc/SettingsPanel.astro";
-import Reveals from "../../../../components/doc/Reveals.astro";
 import ComponentShot from "../../../../components/doc/ComponentShot.astro";
 import DocTags from "../../../../components/doc/DocTags.astro";
 import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
@@ -17,7 +16,7 @@ import ModeBadge from "../../../../components/doc/ModeBadge.astro";
 
 A component that generates a RAPID program from the defined robot motions and transfers and uploads it to a networked ABB controller.
 
-This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong> selected in the right-click menu. The controller needs the RobotWare Multitasking option (623-1). With <strong>Enable Socket</strong> on, the program is exported with a socket communication module, and the controller IP address and port are set in the <strong>Socket Settings</strong> tab.
+This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong> selected in the right-click menu. The controller needs the RobotWare Multitasking option (623-1).
 
 <DocTags tags={[{ text: "Core", tone: "accent" }, { text: "Multi Task" }, { text: "Single Task → Code Solver", href: "/en/core/code-solver/" }]} />
 
@@ -31,30 +30,24 @@ This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong>
 
 ## Settings (GERTY UI)
 
-{d.groups.map((g) => (<>
+{d.groups.map((g) => (
   <Tabs>
     {g.map((t) => (
       <TabItem label={t.label}>
         <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
-        <Reveals nodes={d.reveals} group={[t]} groups={d.groups} lang="en" />
       </TabItem>
     ))}
   </Tabs>
-</>))}
-
-## Outputs
-
-<ParamTable rows={d.outputs} lang="en" />
+))}
 
 ## How to use
 
 <Steps>
 
 1. Connect the **GERTY Code** output of [GERTY Core](/en/core/gerty-core/) to **GERTY Code**. To load straight to a controller, connect the [Scan ABB Controller](/en/controller-utils/scanabbcontroller/) output to **ABB Controller**.
-2. Set **Program Folder** and **Program Name** in the **Program Settings** tab. For socket communication, turn on **Enable Socket** and set **IP Address** (real robot 192.168.125.1 / RobotStudio 127.0.0.1) and **Port** in the **Socket Settings** tab that appears.
+2. Set **Program Folder** and **Program Name** in the **Program Settings** tab.
 3. Press **Export** in the **Export** tab to generate the RAPID code. With **Auto Load** on, the program is loaded to the connected controller afterwards. The result appears in **Export Log**.
 4. Open the generated code with **Open in Editor** to check it.
-5. Connect the **SocketBundle** output (socket client and instruction packet list) to the **SocketBundle** input of [Socket Sender](/en/controller-utils/socketsender/).
 
 </Steps>
 
@@ -74,5 +67,5 @@ This page covers the component with <strong>[Multi-Task (Option 623-1)]</strong>
   { title: "GERTY Core", description: "Computes the robot motion", href: "/en/core/gerty-core/" },
   { title: "Display Solver", description: "Viewport simulation", href: "/en/core/display-solver/" },
   { title: "Analysis Deconstructor", description: "Axis angles and error log", href: "/en/core/analysis/" },
-  { title: "Socket Sender", description: "Sends the SocketBundle", href: "/en/controller-utils/socketsender/" },
+  { title: "Code Solver", description: "Single-Task (Standard) mode", href: "/en/core/code-solver/" },
 ]} />
