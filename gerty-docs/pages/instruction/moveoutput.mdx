@@ -31,10 +31,10 @@ import * as d from "../../../data/components/moveoutput.mjs";
     {g.map((t) => (
       <TabItem label={t.label}>
         <SettingsPanel img={t.img} alt={`${t.label} 탭`} rows={t.rows} lang="ko" />
+        <Reveals nodes={d.reveals} group={[t]} groups={d.groups} lang="ko" />
       </TabItem>
     ))}
   </Tabs>
-  <Reveals nodes={d.reveals} group={g} groups={d.groups} lang="ko" />
 </>))}
 
 ## 출력

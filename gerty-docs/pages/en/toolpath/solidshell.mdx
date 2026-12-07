@@ -31,10 +31,10 @@ This is a component that generates shell deposition toolpaths from a closed soli
     {g.map((t) => (
       <TabItem label={t.label}>
         <SettingsPanel img={t.img} alt={`${t.label} tab`} rows={t.rows} lang="en" />
+        <Reveals nodes={d.reveals} group={[t]} groups={d.groups} lang="en" />
       </TabItem>
     ))}
   </Tabs>
-  <Reveals nodes={d.reveals} group={g} groups={d.groups} lang="en" />
 </>))}
 
 ## Outputs

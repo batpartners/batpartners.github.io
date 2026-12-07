@@ -21,6 +21,8 @@ const { nodes = [], lang, group, groups = [], level = "top" } = Astro.props;
 const known: string[][] = Astro.props.known ?? groups.map((g) => g.map((t) => t.label));
 // under a tab group: only the settings that sit on one of its tabs
 const list = group ? nodes.filter((n) => group.some((t) => t.label === n.tab)) : nodes;
+// placed inside the tab it belongs to (user, 2026-12-07: a tab shows only its own settings), so "(X tab)" is not needed
+const inTab = group?.length === 1;
 interface Block { kind: "own" | "new" | "other"; tabs: Tab[]; labels: string[] }
 const blocks = (n: Reveal): Block[] => {
   const strip = (l: string) => known.findIndex((g) => g.includes(l));
@@ -51,7 +53,7 @@ const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputs
       <svg class="rv-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <span class="rv-text">
         <Fragment set:html={T.when(n.control, n.value)} />{" "}{shows(n) ? T.shows : T.changes}
-        {n.tab && <span class="rv-where">({n.tab} {T.tab})</span>}
+        {n.tab && !inTab && <span class="rv-where">({n.tab} {T.tab})</span>}
       </span>
       <span class="rv-chips">{chips(n).map((c) => <span class="rv-chip">{c}</span>)}</span>
     </summary>
@@ -103,6 +105,7 @@ const shows = (n: Reveal) => n.tabs.length || n.inputsAdded?.length || n.outputs
     color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); line-height: 1.5;
   }
   .rv > summary::-webkit-details-marker { display: none; }
+  .rv > summary::before { display: none; } /* Starlight's own caret for markdown <details>: ours is the svg */
   .rv > summary:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
   .rv[open] > summary { border-style: solid; border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); }
   .rv-caret { width: 1rem; height: 1rem; flex: none; transition: transform 0.2s ease; }
