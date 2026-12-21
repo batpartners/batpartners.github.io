@@ -78,9 +78,8 @@ export const inputs = [
   {
     "name": "WobjData",
     "type": "WobjData",
-    "optional": true,
-    "ko": "<a href=\"/datatype/wobjdata-fixed/\">ABB 작업 평면 좌표계</a>를 기준으로 Target Planes 를 재정의할 때 연결한다.",
-    "en": "Connect to redefine the Target Planes relative to the <a href=\"/en/datatype/wobjdata-fixed/\">ABB work object coordinate system</a>."
+    "ko": "Target Planes 를 정의하는 <a href=\"/datatype/wobjdata-fixed/\">ABB 작업 평면 좌표계</a>이다. 필수 입력이라 연결하지 않으면 컴포넌트가 계산되지 않는다.",
+    "en": "The <a href=\"/en/datatype/wobjdata-fixed/\">ABB work object coordinate system</a> the Target Planes are defined in. Required: the component does not solve until it is connected."
   }
 ];
 

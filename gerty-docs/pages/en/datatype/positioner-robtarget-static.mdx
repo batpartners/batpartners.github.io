@@ -49,7 +49,7 @@ Positioner RobTarget defines a RobTarget that includes the positioner (external 
 <Steps>
 
 1. Connect the [ABB Positioner](/en/robot-tool/positioner/) component data to **Positioner**.
-2. Connect the target planes to **Target Planes** and the plane they are defined in to **Target Base**. If needed, rotate the targets about their own Z axis with **Z Rotation**, and connect **WobjData** to work in a work-object frame.
+2. Connect the target planes to **Target Planes** and the plane they are defined in to **Target Base**. If needed, rotate the targets about their own Z axis with **Z Rotation**, and connect the work-object frame to **WobjData** (required).
 3. Connect the plane that defines the fixed positioner orientation in Static mode to **Reference Plane**.
 4. Connect the **RobTargets** output to a move instruction. To use the start and end targets separately, turn on **Split Start / Split End** in the **Output** tab.
 

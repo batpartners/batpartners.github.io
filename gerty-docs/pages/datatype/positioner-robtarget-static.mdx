@@ -49,7 +49,7 @@ Positioner RobTarget은 포지셔너(외부축) 회전각을 포함한 RobTarget
 <Steps>
 
 1. **Positioner** 에 [ABB Positioner](/robot-tool/positioner/) 컴포넌트 데이터를 연결한다.
-2. **Target Planes** 에 타겟 평면을, **Target Base** 에 그 평면이 정의된 기준 평면을 연결한다. 필요하면 **Z Rotation** 으로 타겟을 자체 Z축 기준으로 회전하고, 작업물 좌표계를 기준으로 하려면 **WobjData** 를 연결한다.
+2. **Target Planes** 에 타겟 평면을, **Target Base** 에 그 평면이 정의된 기준 평면을 연결한다. 필요하면 **Z Rotation** 으로 타겟을 자체 Z축 기준으로 회전하고, **WobjData** 에 작업물 좌표계를 연결한다(필수 입력).
 3. **Reference Plane** 에 Static 모드에서 포지셔너의 고정 자세(Orientation)를 정하는 기준 평면을 연결한다.
 4. **RobTargets** 출력을 이동 명령에 연결한다. 시작·끝 타겟을 따로 쓰려면 **Output** 탭의 **Split Start / Split End** 를 켠다.
 
