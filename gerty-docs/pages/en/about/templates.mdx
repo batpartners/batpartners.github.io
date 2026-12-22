@@ -91,9 +91,9 @@ A WAAM (Wire Arc Additive Manufacturing) example that builds up metal from weldi
 
 ## 07 Positioner
 
-<NumberedShot src="/assets/images/Template_Positioner.gif" alt="Robot depositing metal together with a positioner" width={560} marks={[]} />
+<NumberedShot src="/assets/images/Template_Positioner-v2.gif" alt="Robot depositing metal together with a positioner" width={560} marks={[]} />
 
-The robot and a positioner move together to build up metal. The core is built first, then the screw blades around it. Pick a step in the **Steps** list, and the workbench, workpiece and positioner pose change with it. The positioner turns and tilts the workpiece to keep a good welding position. The animation shows the Core1, Screw1 and Core2 steps in turn.
+The robot and a positioner move together to build up metal. The core is built first, then the screw blades around it. Pick a step in the **Steps** list, and the workbench, workpiece and positioner pose change with it. The positioner turns and tilts the workpiece to keep a good welding position. The animation shows the Core1, Screw1, Core2 and Screw2 steps in turn.
 
 - **Key components:** [ABB Positioner](/en/robot-tool/positioner/), [CreateWorkBench](/en/robot-tool/createworkbench/), [Positioner RobTarget](/en/datatype/positioner-robtarget-dynamic/), [WAAM Builder](/en/toolpath/waambuilder/), [(De)ActUnit](/en/instruction/deactunit/), [IndReset](/en/instruction/indreset/), [ArcMove](/en/instruction/arcmove/)
 - **What to change:** the positioner model and mounting position, the workbench geometry, the MechUnit name (STN1), the geometry to build and the welding settings

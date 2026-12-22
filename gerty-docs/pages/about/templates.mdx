@@ -91,9 +91,9 @@ import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
 
 ## 07 Positioner
 
-<NumberedShot src="/assets/images/Template_Positioner.gif" alt="포지셔너와 함께 움직이며 적층하는 로봇" width={560} marks={[]} />
+<NumberedShot src="/assets/images/Template_Positioner-v2.gif" alt="포지셔너와 함께 움직이며 적층하는 로봇" width={560} marks={[]} />
 
-로봇과 포지셔너가 함께 움직이며 금속을 쌓는다. 가운데 기둥(Core)을 먼저 쌓고 그 둘레에 나선 날개(Screw)를 붙이는 순서이며, **Steps** 목록에서 단계를 고르면 작업대, 작업물, 포지셔너 자세가 함께 바뀐다. 포지셔너가 작업물을 돌리고 기울여 용접 자세를 맞춘다. 그림은 Core1, Screw1, Core2 단계를 차례로 보여 준다.
+로봇과 포지셔너가 함께 움직이며 금속을 쌓는다. 가운데 기둥(Core)을 먼저 쌓고 그 둘레에 나선 날개(Screw)를 붙이는 순서이며, **Steps** 목록에서 단계를 고르면 작업대, 작업물, 포지셔너 자세가 함께 바뀐다. 포지셔너가 작업물을 돌리고 기울여 용접 자세를 맞춘다. 그림은 Core1, Screw1, Core2, Screw2 단계를 차례로 보여 준다.
 
 - **주요 컴포넌트:** [ABB Positioner](/robot-tool/positioner/), [CreateWorkBench](/robot-tool/createworkbench/), [Positioner RobTarget](/datatype/positioner-robtarget-dynamic/), [WAAM Builder](/toolpath/waambuilder/), [(De)ActUnit](/instruction/deactunit/), [IndReset](/instruction/indreset/), [ArcMove](/instruction/arcmove/)
 - **바꿔 볼 것:** 포지셔너 모델과 설치 위치, 작업대 형상, MechUnit 이름(STN1), 적층할 형상과 용접 조건
