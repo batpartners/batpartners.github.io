@@ -51,16 +51,16 @@ Draws several curves on a table with a pen. After each curve the pen lifts and m
 Cuts blocks into curved surfaces with a bow-shaped hot-wire tool. It holds both ways to make the path, between two curves or along a surface. Pick **Cutting Paths from Curves** or **Cutting Paths from Surface** in the list on the canvas.
 
 - **Key components:** [WireCutting (From Curves)](/en/toolpath/wirecuttingfromcrvs/), [WireCutting (From Surface)](/en/toolpath/wirecuttingfromsrf/), [Flyby](/en/toolpath/flybybranch/), [Surface Frame](/en/utils/surface-frame/)
-- **What to change:** the Rail A and B curves or the surface, Target Count, and the geometry and TCP of the hot-wire tool
+- **What to change:** the Rail A and B curves or the surface, the target spacing (Spacing in WireCutting), and the geometry and TCP of the hot-wire tool
 
 ## 03 Milling
 
-<NumberedShot src="/assets/images/Template_Milling.gif" alt="Robot roughing and then finishing a surface" width={560} marks={[]} />
+<NumberedShot src="/assets/images/Template_Milling-v2.gif" alt="Robot roughing and then finishing a surface" width={560} marks={[]} />
 
 Mills a free-form surface into a block with a spindle. Roughing removes the bulk layer by layer and finishing smooths the surface. Pick **Roughing** or **Finishing** in the **Stage Selection** list, then simulate and export each stage on its own. The animation shows one after the other.
 
 - **Key components:** [Roughing](/en/toolpath/roughing/), [Finishing](/en/toolpath/parallelfinishing/), [Flyby](/en/toolpath/flybybranch/), [AccSet](/en/instruction/accset/)
-- **What to change:** the geometry to mill, Stepover and Stepdown, the geometry and TCP of the cutter, and the cutting speed (the Move for the Milling targets)
+- **What to change:** the final shape (Model) and raw block (Stock) for roughing, the surface to finish, Tool Diameter, Stepover and Stepdown, the geometry and TCP of the cutter, and the cutting speed (the Move for the Milling targets)
 
 ## 04 3DPrinting
 

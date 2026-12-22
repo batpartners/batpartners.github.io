@@ -51,16 +51,16 @@ import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
 활 모양 열선 툴로 블록을 곡면으로 자른다. 경로를 만드는 두 가지 방법, 곧 두 곡선 사이를 잇는 방법과 곡면을 따라가는 방법이 함께 들어 있고, 캔버스의 목록에서 **Cutting Paths from Curves** 와 **Cutting Paths from Surface** 중 하나를 고른다.
 
 - **주요 컴포넌트:** [WireCutting(From Curves)](/toolpath/wirecuttingfromcrvs/), [WireCutting(From Surface)](/toolpath/wirecuttingfromsrf/), [Flyby](/toolpath/flybybranch/), [Surface Frame](/utils/surface-frame/)
-- **바꿔 볼 것:** Rail A·B 곡선 또는 곡면, Target Count, 열선 툴의 형상과 TCP
+- **바꿔 볼 것:** Rail A·B 곡선 또는 곡면, 점 간격(WireCutting 의 Spacing), 열선 툴의 형상과 TCP
 
 ## 03 Milling
 
-<NumberedShot src="/assets/images/Template_Milling.gif" alt="황삭에 이어 정삭하는 로봇" width={560} marks={[]} />
+<NumberedShot src="/assets/images/Template_Milling-v2.gif" alt="황삭에 이어 정삭하는 로봇" width={560} marks={[]} />
 
 스핀들로 블록을 깎아 자유 곡면을 만든다. 많은 양을 층층이 덜어 내는 황삭과 표면을 다듬는 정삭이 나뉘어 있으며, **Stage Selection** 목록에서 **Roughing** 과 **Finishing** 중 하나를 고른다. 단계마다 따로 시뮬레이션하고 프로그램을 내보낸다. 그림은 두 단계를 차례로 보여 준다.
 
 - **주요 컴포넌트:** [Roughing](/toolpath/roughing/), [Finishing](/toolpath/parallelfinishing/), [Flyby](/toolpath/flybybranch/), [AccSet](/instruction/accset/)
-- **바꿔 볼 것:** 가공할 형상, Stepover·Stepdown, 공구의 형상과 TCP, 절삭 속도(Milling 타깃의 Move)
+- **바꿔 볼 것:** 황삭의 최종 형상(Model)과 소재(Stock), 정삭할 곡면, 공구 지름(Tool Diameter), Stepover·Stepdown, 공구의 형상과 TCP, 절삭 속도(Milling 타깃의 Move)
 
 ## 04 3DPrinting
 
