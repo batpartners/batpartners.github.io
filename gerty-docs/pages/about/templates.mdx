@@ -1,0 +1,108 @@
+---
+title: "Templates"
+description: "GERTY 메뉴에서 여는 템플릿 여덟 개를 하나씩 소개한다."
+---
+
+import DocTags from "../../../components/doc/DocTags.astro";
+import NumberedShot from "../../../components/doc/NumberedShot.astro";
+import RelatedLinks from "../../../components/doc/RelatedLinks.astro";
+
+템플릿은 바로 실행해 볼 수 있는 Grasshopper 예제 정의다. Grasshopper 메뉴의 **GERTY 2 → Templates** 에서 연다. 새 문서로 열리므로 원본은 바뀌지 않는다. 여는 순서는 [튜토리얼](/about/tutorial/) 문서를 따른다.
+
+<DocTags tags={[{ text: "GERTY 소개", tone: "accent" }, { text: "튜토리얼" }, { text: "템플릿" }]} />
+
+## 공통 구성
+
+모든 템플릿의 캔버스는 왼쪽에서 오른쪽으로 같은 네 구역으로 나뉜다. 아래는 가장 단순한 Basic 템플릿이다.
+
+<NumberedShot src="/assets/images/Template_Canvas_Areas.gif" alt="Basic 템플릿의 캔버스에서 네 구역을 차례로 표시한 모습" width={720} marks={[]} />
+
+1. **ToolPath Planning:** 형상에서 가공 경로를 만든다. 템플릿마다 가장 크게 다른 부분이다.
+2. **Defining Data to be used:** 로봇과 툴([ABB Robots](/robot-tool/abbrobot/), [ToolData](/datatype/tooldata/)), 작업 좌표계([WobjData](/datatype/wobjdata-fixed/)), 타깃([RobTarget](/datatype/robtarget/))을 정한다.
+3. **Set Instructions:** 타깃에 동작 명령을 붙이고 실행할 순서대로 모은다.
+4. **Simulation & Program export:** [GERTY Core](/core/gerty-core/) 가 동작을 연산하고, [Display Solver](/core/display-solver/) 로 확인한 뒤 [Code Solver](/core/code-solver/) 로 RAPID 프로그램을 내보낸다.
+
+노란 그룹은 대부분 내 데이터로 바꾸거나 직접 고르는 곳이다. 툴 형상(Set Geometry of your endeffector)과 TCP(Set TCP)는 모든 템플릿에서 내 툴에 맞게 바꾼다.
+
+아래 움직이는 그림은 각 템플릿의 시뮬레이션을 빠르게 줄인 것이고, 파란 선은 툴이 지나온 경로다.
+
+## 00 Basic
+
+<NumberedShot src="/assets/images/Template_Basic.gif" alt="곡선을 따라 움직이는 로봇" width={560} marks={[]} />
+
+곡선 하나를 따라 로봇이 움직이는 가장 단순한 예제다. 곡선을 점으로 나눠 평면을 만들고, RobTarget 과 Move 를 거쳐 프로그램으로 내보낸다. GERTY 를 처음 쓴다면 여기서 시작한다.
+
+- **주요 컴포넌트:** [ToolData](/datatype/tooldata/), [ABB Robots](/robot-tool/abbrobot/), [WobjData](/datatype/wobjdata-fixed/), [RobTarget](/datatype/robtarget/), [Move](/instruction/move/)
+- **바꿔 볼 것:** 따라갈 곡선, 점 개수(Count), Move 의 속도와 존
+
+## 01 Drawing
+
+<NumberedShot src="/assets/images/Template_Drawing.gif" alt="펜으로 곡선을 그리는 로봇" width={560} marks={[]} />
+
+작업대 위에 여러 곡선을 펜으로 그린다. 곡선 하나를 다 그리면 펜을 들어 다음 곡선으로 넘어가며, 작업은 Home 위치에서 시작해 Home 으로 돌아온다. 끊어진 경로 사이를 잇는 방법을 익히기 좋다.
+
+- **주요 컴포넌트:** [Curve Tracing](/toolpath/curvetracing/), [Flyby](/toolpath/flybybranch/), [Repath Tree](/utils/repathtree-odd/), [AccSet](/instruction/accset/)
+- **바꿔 볼 것:** 그릴 곡선, Curve Tracing 의 Tolerance, 펜을 드는 높이(Flyby 의 Approach·Departure)
+
+## 02 HotwireCutting
+
+<NumberedShot src="/assets/images/Template_HotwireCutting.gif" alt="열선 툴로 블록을 자르는 로봇" width={560} marks={[]} />
+
+활 모양 열선 툴로 블록을 곡면으로 자른다. 경로를 만드는 두 가지 방법, 곧 두 곡선 사이를 잇는 방법과 곡면을 따라가는 방법이 함께 들어 있고, 캔버스의 목록에서 **Cutting Paths from Curves** 와 **Cutting Paths from Surface** 중 하나를 고른다.
+
+- **주요 컴포넌트:** [WireCutting(From Curves)](/toolpath/wirecuttingfromcrvs/), [WireCutting(From Surface)](/toolpath/wirecuttingfromsrf/), [Flyby](/toolpath/flybybranch/), [Surface Frame](/utils/surface-frame/)
+- **바꿔 볼 것:** Rail A·B 곡선 또는 곡면, Target Count, 열선 툴의 형상과 TCP
+
+## 03 Milling
+
+<NumberedShot src="/assets/images/Template_Milling.gif" alt="황삭에 이어 정삭하는 로봇" width={560} marks={[]} />
+
+스핀들로 블록을 깎아 자유 곡면을 만든다. 많은 양을 층층이 덜어 내는 황삭과 표면을 다듬는 정삭이 나뉘어 있으며, **Stage Selection** 목록에서 **Roughing** 과 **Finishing** 중 하나를 고른다. 단계마다 따로 시뮬레이션하고 프로그램을 내보낸다. 그림은 두 단계를 차례로 보여 준다.
+
+- **주요 컴포넌트:** [Roughing](/toolpath/roughing/), [Finishing](/toolpath/parallelfinishing/), [Flyby](/toolpath/flybybranch/), [AccSet](/instruction/accset/)
+- **바꿔 볼 것:** 가공할 형상, Stepover·Stepdown, 공구의 형상과 TCP, 절삭 속도(Milling 타깃의 Move)
+
+## 04 3DPrinting
+
+<NumberedShot src="/assets/images/Template_3DPrinting.gif" alt="층을 쌓아 출력하는 로봇" width={560} marks={[]} />
+
+솔리드를 층으로 나눠 압출 방식으로 출력한다. 외벽과 내부 채움 경로를 만들고, 본 출력 전에 노즐을 정리하는 예비 압출 경로를 더한다. 압출 모터는 I/O 신호로 켜고 끄며, 신호를 보내는 시점을 경로에 맞춰 조절한다.
+
+- **주요 컴포넌트:** [Solid Shell](/toolpath/solidshell/), [Solid Fill](/toolpath/solidfill/), [Deposition Builder](/toolpath/depositionbuilder/), [IOEvent](/datatype/iodevent/), [TriggIOs](/datatype/triggios/), [TriggerIOMove](/instruction/triggeriomove/), [PathAccLim](/instruction/pathacclim/)
+- **바꿔 볼 것:** 출력할 솔리드, Layer Width·Layer Height, 노즐 정리용 곡선, 컨트롤러에 등록된 신호 이름(Extruding_Signal)과 켜고 끄는 시점
+
+## 05 BlockLaying
+
+<NumberedShot src="/assets/images/Template_BlockLaying.gif" alt="블록을 집어 쌓는 로봇" width={560} marks={[]} />
+
+공급대에서 블록을 하나씩 집어 정해진 자리에 쌓는 Pick & Place 예제다. 집는 위치와 놓는 위치를 번갈아 이어 한 경로로 만들고, 그리퍼를 여닫는 동작은 **Hold** 와 **Release** 서브 프로시저로 묶어 필요한 곳에서 불러온다.
+
+- **주요 컴포넌트:** [Block Supply](/toolpath/block-supply/), [Flyby](/toolpath/flybybranch/), [Dispatch Branch](/utils/dispatch-branch/), [SetOutput](/instruction/setoutput/), [Wait Time](/instruction/wait-time/), [Sub Procedure](/instruction/subproc-composition/)
+- **바꿔 볼 것:** 블록을 놓을 평면(Targets), 블록 크기와 공급 위치, 그리퍼 신호 이름(DO_01)
+
+## 06 WAAM
+
+<NumberedShot src="/assets/images/Template_WAAM.gif" alt="금속을 층층이 쌓는 로봇" width={560} marks={[]} />
+
+금속 와이어를 녹여 쌓는 WAAM(Wire Arc Additive Manufacturing) 예제다. 경로를 첫 층과 나머지 층, 외벽과 내부 채움의 네 가지로 나누고 저마다 다른 용접 조건을 적용한다. 열을 식히는 대기 시간(Dwell Time)도 들어 있다.
+
+- **주요 컴포넌트:** [SeamData](/datatype/seamdata/), [WeldData](/datatype/welddata/), [WeaveData](/datatype/weavedata/), [ArcMove](/instruction/arcmove/), [Wait Time](/instruction/wait-time/), [Dispatch Branch](/utils/dispatch-branch/), [Split Branch](/utils/splitbranch/)
+- **바꿔 볼 것:** 적층 경로([Solid Shell](/toolpath/solidshell/) 과 [Solid Fill](/toolpath/solidfill/) 로 만든 경로로 바꿀 수 있다), 용접기에 저장된 Job 번호, 전압·와이어 송급·용접 속도, 대기 시간
+
+## 07 Positioner
+
+<NumberedShot src="/assets/images/Template_Positioner.gif" alt="포지셔너와 함께 움직이며 적층하는 로봇" width={560} marks={[]} />
+
+로봇과 포지셔너가 함께 움직이며 금속을 쌓는다. 가운데 기둥(Core)을 먼저 쌓고 그 둘레에 나선 날개(Screw)를 붙이는 순서이며, **Steps** 목록에서 단계를 고르면 작업대, 작업물, 포지셔너 자세가 함께 바뀐다. 포지셔너가 작업물을 돌리고 기울여 용접 자세를 맞춘다. 그림은 Core1, Screw1, Core2 단계를 차례로 보여 준다.
+
+- **주요 컴포넌트:** [ABB Positioner](/robot-tool/positioner/), [CreateWorkBench](/robot-tool/createworkbench/), [Positioner RobTarget](/datatype/positioner-robtarget-dynamic/), [WAAM Builder](/toolpath/waambuilder/), [(De)ActUnit](/instruction/deactunit/), [IndReset](/instruction/indreset/), [ArcMove](/instruction/arcmove/)
+- **바꿔 볼 것:** 포지셔너 모델과 설치 위치, 작업대 형상, MechUnit 이름(STN1), 적층할 형상과 용접 조건
+
+## 관련 항목
+
+<RelatedLinks links={[
+  { title: "Tutorial", description: "작업 흐름과 템플릿을 열고 적용하는 방법", href: "/about/tutorial/" },
+  { title: "GERTY Overview", description: "GERTY 소개와 컴포넌트 공통 사용법", href: "/about/overview/" },
+  { title: "Display Solver", description: "시뮬레이션으로 동작 확인", href: "/core/display-solver/" },
+  { title: "Code Solver", description: "RAPID 프로그램 내보내기", href: "/core/code-solver/" },
+]} />

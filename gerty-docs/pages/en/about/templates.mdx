@@ -1,0 +1,108 @@
+---
+title: "Templates"
+description: "A short introduction to each of the eight templates in the GERTY menu."
+---
+
+import DocTags from "../../../../components/doc/DocTags.astro";
+import NumberedShot from "../../../../components/doc/NumberedShot.astro";
+import RelatedLinks from "../../../../components/doc/RelatedLinks.astro";
+
+Templates are Grasshopper example definitions that are ready to run. Open them from **GERTY 2 → Templates** in the Grasshopper menu. Each opens as a new document, so the original stays unchanged. See [Tutorial](/en/about/tutorial/) for the steps.
+
+<DocTags tags={[{ text: "About GERTY", tone: "accent" }, { text: "Tutorial" }, { text: "Templates" }]} />
+
+## Common layout
+
+Every template splits the canvas into the same four areas, from left to right. This is the simplest one, Basic.
+
+<NumberedShot src="/assets/images/Template_Canvas_Areas.gif" alt="The four areas of the Basic template canvas, highlighted in turn" width={720} marks={[]} />
+
+1. **ToolPath Planning:** makes the toolpath from your geometry. This is where the templates differ most.
+2. **Defining Data to be used:** sets the robot and tool ([ABB Robots](/en/robot-tool/abbrobot/), [ToolData](/en/datatype/tooldata/)), the work object ([WobjData](/en/datatype/wobjdata-fixed/)) and the targets ([RobTarget](/en/datatype/robtarget/)).
+3. **Set Instructions:** attaches instructions to the targets and collects them in the order they run.
+4. **Simulation & Program export:** [GERTY Core](/en/core/gerty-core/) solves the motion. Check it with [Display Solver](/en/core/display-solver/), then export the RAPID program with [Code Solver](/en/core/code-solver/).
+
+Most yellow groups mark where you put in your own data or make a choice. In every template, replace the tool geometry (Set Geometry of your endeffector) and the TCP (Set TCP) with those of your own tool.
+
+The animations below are sped-up simulations of each template. The blue line is the path the tool has followed.
+
+## 00 Basic
+
+<NumberedShot src="/assets/images/Template_Basic.gif" alt="Robot following a curve" width={560} marks={[]} />
+
+The simplest example: the robot follows one curve. The curve is divided into points, the points become planes, and RobTarget and Move turn them into a program. Start here if you are new to GERTY.
+
+- **Key components:** [ToolData](/en/datatype/tooldata/), [ABB Robots](/en/robot-tool/abbrobot/), [WobjData](/en/datatype/wobjdata-fixed/), [RobTarget](/en/datatype/robtarget/), [Move](/en/instruction/move/)
+- **What to change:** the curve to follow, the number of points (Count), and the speed and zone in Move
+
+## 01 Drawing
+
+<NumberedShot src="/assets/images/Template_Drawing.gif" alt="Robot drawing curves with a pen" width={560} marks={[]} />
+
+Draws several curves on a table with a pen. After each curve the pen lifts and moves to the next one, and the job starts and ends at a Home position. A good way to learn how to link separate paths.
+
+- **Key components:** [Curve Tracing](/en/toolpath/curvetracing/), [Flyby](/en/toolpath/flybybranch/), [Repath Tree](/en/utils/repathtree-odd/), [AccSet](/en/instruction/accset/)
+- **What to change:** the curves to draw, Tolerance in Curve Tracing, and how high the pen lifts (Approach and Departure in Flyby)
+
+## 02 HotwireCutting
+
+<NumberedShot src="/assets/images/Template_HotwireCutting.gif" alt="Robot cutting blocks with a hot wire" width={560} marks={[]} />
+
+Cuts blocks into curved surfaces with a bow-shaped hot-wire tool. It holds both ways to make the path, between two curves or along a surface. Pick **Cutting Paths from Curves** or **Cutting Paths from Surface** in the list on the canvas.
+
+- **Key components:** [WireCutting (From Curves)](/en/toolpath/wirecuttingfromcrvs/), [WireCutting (From Surface)](/en/toolpath/wirecuttingfromsrf/), [Flyby](/en/toolpath/flybybranch/), [Surface Frame](/en/utils/surface-frame/)
+- **What to change:** the Rail A and B curves or the surface, Target Count, and the geometry and TCP of the hot-wire tool
+
+## 03 Milling
+
+<NumberedShot src="/assets/images/Template_Milling.gif" alt="Robot roughing and then finishing a surface" width={560} marks={[]} />
+
+Mills a free-form surface into a block with a spindle. Roughing removes the bulk layer by layer and finishing smooths the surface. Pick **Roughing** or **Finishing** in the **Stage Selection** list, then simulate and export each stage on its own. The animation shows one after the other.
+
+- **Key components:** [Roughing](/en/toolpath/roughing/), [Finishing](/en/toolpath/parallelfinishing/), [Flyby](/en/toolpath/flybybranch/), [AccSet](/en/instruction/accset/)
+- **What to change:** the geometry to mill, Stepover and Stepdown, the geometry and TCP of the cutter, and the cutting speed (the Move for the Milling targets)
+
+## 04 3DPrinting
+
+<NumberedShot src="/assets/images/Template_3DPrinting.gif" alt="Robot printing a part layer by layer" width={560} marks={[]} />
+
+Slices a solid into layers and prints it by extrusion. It makes the wall and infill paths and adds a pre-extrusion path that cleans the nozzle before the print. An I/O signal switches the extruder motor on and off, timed to the path.
+
+- **Key components:** [Solid Shell](/en/toolpath/solidshell/), [Solid Fill](/en/toolpath/solidfill/), [Deposition Builder](/en/toolpath/depositionbuilder/), [IOEvent](/en/datatype/iodevent/), [TriggIOs](/en/datatype/triggios/), [TriggerIOMove](/en/instruction/triggeriomove/), [PathAccLim](/en/instruction/pathacclim/)
+- **What to change:** the solid to print, Layer Width and Layer Height, the nozzle-cleaning curve, and the signal name set up on your controller (Extruding_Signal) with its on and off timing
+
+## 05 BlockLaying
+
+<NumberedShot src="/assets/images/Template_BlockLaying.gif" alt="Robot picking and laying blocks" width={560} marks={[]} />
+
+A pick-and-place example that takes blocks from a feeder one by one and lays them in place. Pick and place positions alternate in one path, and the gripper actions are kept in two sub procedures, **Hold** and **Release**, called where needed.
+
+- **Key components:** [Block Supply](/en/toolpath/block-supply/), [Flyby](/en/toolpath/flybybranch/), [Dispatch Branch](/en/utils/dispatch-branch/), [SetOutput](/en/instruction/setoutput/), [Wait Time](/en/instruction/wait-time/), [Sub Procedure](/en/instruction/subproc-composition/)
+- **What to change:** the planes to lay the blocks on (Targets), the block size and feeder position, and the gripper signal name (DO_01)
+
+## 06 WAAM
+
+<NumberedShot src="/assets/images/Template_WAAM.gif" alt="Robot building up metal layer by layer" width={560} marks={[]} />
+
+A WAAM (Wire Arc Additive Manufacturing) example that builds up metal from welding wire. The path is split four ways, first layer and other layers, shell and infill, and each part gets its own welding settings. A dwell time for cooling is included.
+
+- **Key components:** [SeamData](/en/datatype/seamdata/), [WeldData](/en/datatype/welddata/), [WeaveData](/en/datatype/weavedata/), [ArcMove](/en/instruction/arcmove/), [Wait Time](/en/instruction/wait-time/), [Dispatch Branch](/en/utils/dispatch-branch/), [Split Branch](/en/utils/splitbranch/)
+- **What to change:** the deposition path (you can use one made with [Solid Shell](/en/toolpath/solidshell/) and [Solid Fill](/en/toolpath/solidfill/)), the job numbers stored in your welder, voltage, wire feed and weld speed, and the dwell time
+
+## 07 Positioner
+
+<NumberedShot src="/assets/images/Template_Positioner.gif" alt="Robot depositing metal together with a positioner" width={560} marks={[]} />
+
+The robot and a positioner move together to build up metal. The core is built first, then the screw blades around it. Pick a step in the **Steps** list, and the workbench, workpiece and positioner pose change with it. The positioner turns and tilts the workpiece to keep a good welding position. The animation shows the Core1, Screw1 and Core2 steps in turn.
+
+- **Key components:** [ABB Positioner](/en/robot-tool/positioner/), [CreateWorkBench](/en/robot-tool/createworkbench/), [Positioner RobTarget](/en/datatype/positioner-robtarget-dynamic/), [WAAM Builder](/en/toolpath/waambuilder/), [(De)ActUnit](/en/instruction/deactunit/), [IndReset](/en/instruction/indreset/), [ArcMove](/en/instruction/arcmove/)
+- **What to change:** the positioner model and mounting position, the workbench geometry, the MechUnit name (STN1), the geometry to build and the welding settings
+
+## Related
+
+<RelatedLinks links={[
+  { title: "Tutorial", description: "The work flow, and how to open and apply a template", href: "/en/about/tutorial/" },
+  { title: "GERTY Overview", description: "What GERTY is and how components work", href: "/en/about/overview/" },
+  { title: "Display Solver", description: "Check the motion in a simulation", href: "/en/core/display-solver/" },
+  { title: "Code Solver", description: "Export the RAPID program", href: "/en/core/code-solver/" },
+]} />

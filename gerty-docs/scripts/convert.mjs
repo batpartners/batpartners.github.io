@@ -580,6 +580,7 @@ const MODE_GROUPS = [
 /** Pages of right-click versions that have no post (2026-11-30): added after the page they belong to. A plain item
  *  becomes a group (its own page labelled `own`); in an existing group they go after that page's entries. */
 const VERSION_PAGES = {
+  "about/tutorial": { own: "Getting Started", add: [["about/templates", "Templates"]] }, // a sub-page, not a version
   "datatype/seamdata": { own: "WireFeed (m/min)", add: [["datatype/seamdata-mms", "WireFeed (mm/s)"]] },
   "datatype/welddata": { own: "WireFeed (m/min)", add: [["datatype/welddata-mms", "WireFeed (mm/s)"]] },
   "utils/repathtree": { own: "Sequential", add: [["utils/repathtree-odd", "Odd Numbered"], ["utils/repathtree-even", "Even Numbered"]] },
